@@ -9,7 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
-    html, body { margin:0; padding:0; width:100%; overflow-x:hidden; background:#202020; color:#FFFFFF; font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.5; }
+    html, body { margin:0; padding:0; width:100%; overflow-x:clip; background:#202020; color:#FFFFFF; font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.5; }
+    @media (min-width: 901px) {
+      .hero-gallery-col { position: sticky; top: 20px; align-self: start; }
+    }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
       .hero-sec { padding: 16px 14px 32px !important; }
@@ -36,7 +39,7 @@
   </header>
   <section id="main" class="hero-sec" style="background:#202020;padding:30px 24px 48px;">
     <div class="hero-grid" style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.05fr 0.95fr;gap:42px;align-items:start;">
-      <div style="min-width:0;">
+      <div class="hero-gallery-col" style="min-width:0;">
         <div style="border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121317;">
           <img id="hero-main-img" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-real-time-location-tracking-app-5.png?v=1795594914" alt="Add-On AnyTrack Pro" style="width:100%;display:block;aspect-ratio:1/1;object-fit:cover;">
         </div>
@@ -500,7 +503,13 @@
 
   #shopify-section-addon_ti_compare .addon-cmp-scroll {
     overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
     padding-top: 16px;
+  }
+  #shopify-section-addon_ti_compare .addon-cmp-scroll::-webkit-scrollbar { display: none; }
+  @media screen and (min-width: 750px) {
+    #shopify-section-addon_ti_compare .addon-cmp-scroll { overflow: visible; }
   }
 
   #shopify-section-addon_ti_compare .addon-cmp-grid {
@@ -1042,181 +1051,93 @@
 
 </div>
 <div id="shopify-section-addon_ti_timeline" class="shopify-section">
-
 <style>
-  #shopify-section-addon_ti_timeline {
-    --ti-accent: #FFA301;
-    background-color: #202020;
-  }
-
+  #shopify-section-addon_ti_timeline { --ti-accent: #FFA301; }
   #shopify-section-addon_ti_timeline .addon-tl-wrap {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 48px;
-    align-items: center;
+    max-width: 1220px; margin: 0 auto; display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 52px; align-items: center;
   }
-
   #shopify-section-addon_ti_timeline .addon-tl-media {
-    background: #121317;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 22px;
-    overflow: hidden;
-    aspect-ratio: 4 / 4.2;
+    border-radius: 20px; overflow: hidden; background: #14161C;
+    border: 1px solid rgba(255, 255, 255, 0.10); aspect-ratio: 1 / 1;
   }
-
-  #shopify-section-addon_ti_timeline .addon-tl-media img,
-  #shopify-section-addon_ti_timeline .addon-tl-media video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
+  #shopify-section-addon_ti_timeline .addon-tl-media img { width:100%; height:100%; object-fit:cover; display:block; }
   #shopify-section-addon_ti_timeline .addon-tl-eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--ti-accent);
-    text-transform: uppercase;
-    margin-bottom: 10px;
+    display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.11em; color: var(--ti-accent); text-transform: uppercase; margin-bottom: 10px;
   }
-
   #shopify-section-addon_ti_timeline .addon-tl-title {
-    font-size: clamp(24px, 2.8vw, 36px);
-    line-height: 1.12;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin: 0 0 12px;
+    font-size: clamp(28px, 3.2vw, 44px); font-weight: 800; line-height: 1.1; color: #FFFFFF;
+    margin: 0 0 12px; letter-spacing: -0.02em;
   }
-
-  #shopify-section-addon_ti_timeline .addon-tl-title span { color: var(--ti-accent); }
-  #shopify-section-addon_ti_timeline .addon-tl-sub { color: #D1D5DB; font-size: 15px; margin: 0 0 28px; }
-
-  #shopify-section-addon_ti_timeline .addon-tl-steps {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  #shopify-section-addon_ti_timeline .addon-tl-title span { color: var(--ti-accent); display: block; }
+  #shopify-section-addon_ti_timeline .addon-tl-sub { color: #B8BEC8; font-size: 14.5px; margin: 0 0 30px; line-height: 1.55; }
+  #shopify-section-addon_ti_timeline .addon-tl-list {
+    position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px;
   }
-
-  #shopify-section-addon_ti_timeline .addon-tl-steps::before {
-    content: "";
-    position: absolute;
-    left: 20px;
-    top: 22px;
-    bottom: 22px;
-    width: 2px;
-    background: linear-gradient(180deg, var(--ti-accent) 0%, rgba(255, 163, 1, 0.25) 100%);
+  #shopify-section-addon_ti_timeline .addon-tl-item { position: relative; display: flex; gap: 18px; align-items: flex-start; }
+  #shopify-section-addon_ti_timeline .addon-tl-item:not(:last-child)::before {
+    content: ""; position: absolute; left: 21px; top: 44px; bottom: -26px; width: 2px;
+    background: linear-gradient(180deg, var(--ti-accent) 0%, rgba(255, 163, 1, 0.55) 100%); z-index: 0;
   }
-
-  #shopify-section-addon_ti_timeline .addon-tl-step {
-    position: relative;
-    display: flex;
-    gap: 18px;
-    align-items: flex-start;
+  #shopify-section-addon_ti_timeline .addon-tl-dot {
+    flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--ti-accent);
+    border: 1.5px solid var(--ti-accent); color: #111111;
+    box-shadow: 0 0 0 6px rgba(255, 163, 1, 0.14); display: grid; place-items: center; z-index: 1;
   }
-
-  #shopify-section-addon_ti_timeline .addon-tl-node {
-    flex: 0 0 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: #141414;
-    border: 2px solid var(--ti-accent);
-    color: var(--ti-accent);
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-    font-weight: 800;
-    z-index: 1;
-    box-shadow: 0 0 0 5px #0B0C0F;
-  }
-
-  #shopify-section-addon_ti_timeline .addon-tl-step.is-active .addon-tl-node {
-    background: var(--ti-accent);
-    color: #141414;
-  }
-
-  #shopify-section-addon_ti_timeline .addon-tl-card {
-    flex: 1;
-    background: #14151A;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 14px;
-    padding: 15px 18px;
-  }
-
-  #shopify-section-addon_ti_timeline .addon-tl-step.is-active .addon-tl-card {
-    border-color: rgba(255, 163, 1, 0.55);
-  }
-
-  #shopify-section-addon_ti_timeline .addon-tl-card h4 {
-    font-size: 15px;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin: 0 0 4px;
-    text-transform: none;
-  }
-
-  #shopify-section-addon_ti_timeline .addon-tl-card p {
-    font-size: 13.5px;
-    color: #D1D5DB;
-    margin: 0;
-    line-height: 1.5;
-  }
-
+  #shopify-section-addon_ti_timeline .addon-tl-copy { flex: 1; padding-top: 2px; }
+  #shopify-section-addon_ti_timeline .addon-tl-copy h4 { font-size: 16.5px; font-weight: 700; color: #FFFFFF; margin: 0 0 4px; }
+  #shopify-section-addon_ti_timeline .addon-tl-copy p { font-size: 14px; color: #C4C9D4; margin: 0; line-height: 1.55; }
   @media screen and (max-width: 960px) {
     #shopify-section-addon_ti_timeline .addon-tl-wrap { grid-template-columns: 1fr; gap: 28px; }
+    #shopify-section-addon_ti_timeline .addon-tl-list { gap: 22px; }
+    #shopify-section-addon_ti_timeline .addon-tl-item:not(:last-child)::before { bottom: -22px; }
   }
 </style>
-
-<div class="section section-blends section-full" style="background:#202020;padding:48px 20px;" id="addon-how-it-works">
+<div class="section section-blends section-full" style="background:#202020;padding:44px 20px;" id="addon-how-it-works">
   <div class="addon-tl-wrap">
     <div class="addon-tl-media">
-      
-        <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/3_Step_Image.png" alt="AnyTrack Pro" style="width:100%;height:100%;object-fit:cover;display:block;">
-      
+      <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-12-month-battery-magnetic-gps-2.png?v=1795594753" alt="step by step." loading="lazy" />
     </div>
-
     <div>
-      <div class="addon-tl-eyebrow">• 3-STEP PROCEDURE</div>
-      <h2 class="addon-tl-title">
-        Instant setup,
-        <span>step by step.</span>
-      </h2>
-      <p class="addon-tl-sub">Fast install with no tools and no wires—peel, stick, and forget.</p>
-
-      <div class="addon-tl-steps">
-        
-          <div class="addon-tl-step is-active" >
-            <div class="addon-tl-node">01</div>
-            <div class="addon-tl-card">
-              <h4>Step #1 · Pair With Your Phone</h4>
-              <p>Power up your tracker and connect it directly with iOS or Android (Apple Find My &amp; Android Find Hub) with zero extra app clutter.</p>
-            </div>
-          </div>
-        
-          <div class="addon-tl-step is-active" >
-            <div class="addon-tl-node">02</div>
-            <div class="addon-tl-card">
-              <h4>Step #2 · Hide In Seconds</h4>
-              <p>Choose a discreet magnetic spot under the bumper, inside a wheel well, or in the glove box—no tools or wires needed.</p>
-            </div>
-          </div>
-        
-          <div class="addon-tl-step " >
-            <div class="addon-tl-node">03</div>
-            <div class="addon-tl-card">
-              <h4>Step #3 · Get Real-Time Alerts</h4>
-              <p>Receive instant location notifications the moment your vehicle moves, leaves a set area, or is tampered with.</p>
-            </div>
-          </div>
-        
+      <div class="addon-tl-eyebrow">
+        <span style="width:6px;height:6px;border-radius:50%;background:#FFA301;display:inline-block;"></span>
+        <span>3-STEP SETUP</span>
       </div>
+      <h2 class="addon-tl-title">Instant setup, <span>step by step.</span></h2>
+      <p class="addon-tl-sub">Fast install with no tools and no wires — pair, hide, and stay protected.</p>
+      <ol class="addon-tl-list">
+        <li class="addon-tl-item">
+          <span class="addon-tl-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          </span>
+          <div class="addon-tl-copy">
+            <h4>Pair With Your Phone.</h4>
+            <p><strong style="color:#fff;">Instantly.</strong> Open Apple Find My or Android Find Hub and pair in seconds with zero extra apps.</p>
+          </div>
+        </li>
+        <li class="addon-tl-item">
+          <span class="addon-tl-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>
+          </span>
+          <div class="addon-tl-copy">
+            <h4>Hide In Seconds.</h4>
+            <p><strong style="color:#fff;">Magnetic.</strong> Snap onto any metal surface under seats, bumpers, or wheel wells — zero tools or wires.</p>
+          </div>
+        </li>
+        <li class="addon-tl-item">
+          <span class="addon-tl-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </span>
+          <div class="addon-tl-copy">
+            <h4>Track Live Anywhere.</h4>
+            <p><strong style="color:#fff;">Automatically.</strong> Nearby iOS &amp; Android devices update your location silently with zero monthly fees.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </div>
 </div>
-
 </div>
 <div id="shopify-section-addon_ti_specs" class="shopify-section">
 
@@ -2168,9 +2089,12 @@
   #shopify-section-addon_ti_faq .addon-faq-item summary::-webkit-details-marker { display: none; }
   #shopify-section-addon_ti_faq .addon-faq-plus {
     flex: 0 0 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18);
-    display: grid; place-items: center; color: var(--ti-accent); font-weight: 700;
+    background: #1B1E26; display: grid; place-items: center; color: #FFFFFF; font-weight: 700; line-height: 1; transition: all 0.18s ease;
   }
-  #shopify-section-addon_ti_faq .addon-faq-item[open] .addon-faq-plus { transform: rotate(45deg); background: rgba(255, 163, 1, 0.15); border-color: var(--ti-accent); }
+  #shopify-section-addon_ti_faq .addon-faq-plus .ico-minus { display: none; }
+  #shopify-section-addon_ti_faq .addon-faq-item[open] .addon-faq-plus { background: var(--ti-accent); border-color: var(--ti-accent); color: #111111; }
+  #shopify-section-addon_ti_faq .addon-faq-item[open] .addon-faq-plus .ico-plus { display: none; }
+  #shopify-section-addon_ti_faq .addon-faq-item[open] .addon-faq-plus .ico-minus { display: inline; }
   #shopify-section-addon_ti_faq .addon-faq-ans { padding: 0 0 18px; color: #D1D5DB; font-size: 14.5px; line-height: 1.65; }
 
   @media screen and (max-width: 749px) {
@@ -2202,7 +2126,7 @@
         <details class="addon-faq-item" data-faq-item="pricing" open >
           <summary>
             <span>Does this require a subscription or monthly fee?</span>
-            <span class="addon-faq-plus">+</span>
+            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
           </summary>
           <div class="addon-faq-ans"><p>Nope! AnyTrack Pro is a <strong>one-time purchase</strong>. You get real-time tracking and instant alerts without any hidden charges or recurring fees.</p></div>
         </details>
@@ -2210,7 +2134,7 @@
         <details class="addon-faq-item" data-faq-item="setup"  >
           <summary>
             <span>How easy is it to install?</span>
-            <span class="addon-faq-plus">+</span>
+            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
           </summary>
           <div class="addon-faq-ans"><p>Super easy. Just mount it securely on your vehicle—no tools, no tech skills, no wires. You’re live in seconds.</p></div>
         </details>
@@ -2218,7 +2142,7 @@
         <details class="addon-faq-item" data-faq-item="setup"  >
           <summary>
             <span>What kind of alerts will I get?</span>
-            <span class="addon-faq-plus">+</span>
+            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
           </summary>
           <div class="addon-faq-ans"><p>You’ll receive <strong>instant location updates</strong> straight to your phone if your vehicle moves, leaves a set area, or is tampered with.</p></div>
         </details>
@@ -2226,7 +2150,7 @@
         <details class="addon-faq-item" data-faq-item="pricing"  >
           <summary>
             <span>How long does the battery last?</span>
-            <span class="addon-faq-plus">+</span>
+            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
           </summary>
           <div class="addon-faq-ans"><p>The tracker is <strong>low-power optimized</strong>, running for <strong>12+ months</strong> on a single replaceable battery—and notifies you before running low.</p></div>
         </details>
@@ -2234,7 +2158,7 @@
         <details class="addon-faq-item" data-faq-item="compatibility"  >
           <summary>
             <span>Can I use this tracker internationally?</span>
-            <span class="addon-faq-plus">+</span>
+            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
           </summary>
           <div class="addon-faq-ans"><p>Yes—<strong>AnyTrack Pro works globally</strong>. Whether you're traveling cross-country or across borders, you'll get real-time location updates.</p></div>
         </details>
@@ -2242,7 +2166,7 @@
         <details class="addon-faq-item" data-faq-item="setup"  >
           <summary>
             <span>How is this different from standard tags?</span>
-            <span class="addon-faq-plus">+</span>
+            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
           </summary>
           <div class="addon-faq-ans"><p>Unlike standard Tags, which notify nearby phones of their presence (even to potential thieves), <strong>AnyTrack Pro stays silent and undetectable</strong>—giving you a real chance to recover your vehicle if it’s ever taken.</p></div>
         </details>
@@ -2250,7 +2174,7 @@
         <details class="addon-faq-item" data-faq-item="shipping"  >
           <summary>
             <span>Where are we and what is the cost of shipping?</span>
-            <span class="addon-faq-plus">+</span>
+            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
           </summary>
           <div class="addon-faq-ans"><p>Our headquarter is in New York, USA, with worldwide offices and warehouses. Depending on your exact location and preferred shipping option, the cost will be provided in the checkout page.</p></div>
         </details>
@@ -2258,7 +2182,7 @@
         <details class="addon-faq-item" data-faq-item="shipping"  >
           <summary>
             <span>How many days will it take to receive my order?</span>
-            <span class="addon-faq-plus">+</span>
+            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
           </summary>
           <div class="addon-faq-ans"><p>All orders are processed within 24 hours and dispatched within 1-2 business days, delivering in 5-9 business days depending on your location. We also offer a 30-day return guarantee via support@add-ondesign.com.</p></div>
         </details>
@@ -2429,40 +2353,131 @@
 
 </div>
   
-<style>/* TrackIt-style Sticky Bottom Offer Bar (Mobile + Desktop) */
-  #addon-ti-sticky-main {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    background: #14161C;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.50);
-    padding: 9px 14px calc(11px + env(safe-area-inset-bottom, 0px));
-    transform: translateY(115%);
-    transition: transform 0.24s ease;
-  }
-  #addon-ti-sticky-main.is-visible { transform: translateY(0); }
-  #addon-ti-sticky-main .ti-stk-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  #addon-ti-sticky-main .ti-stk-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-  #addon-ti-sticky-main .ti-stk-thumb { width: 46px; height: 46px; border-radius: 9px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); flex-shrink: 0; background: #0B0C0F; }
-  #addon-ti-sticky-main .ti-stk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  #addon-ti-sticky-main .ti-stk-meta { min-width: 0; }
-  #addon-ti-sticky-main .ti-stk-title { font-size: 13px; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
-  #addon-ti-sticky-main .ti-stk-rating { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #D1D5DB; margin: 2px 0; line-height: 1.2; }
-  #addon-ti-sticky-main .ti-stk-rating span.stars { color: #FFA301; letter-spacing: 0.5px; }
-  #addon-ti-sticky-main .ti-stk-price { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.2; margin-top: 2px; }
-  #addon-ti-sticky-main .ti-stk-price strong { color: #FFFFFF; font-weight: 800; }
-  #addon-ti-sticky-main .ti-stk-price s { color: #9CA3AF; font-size: 11px; }
-  #addon-ti-sticky-main .ti-stk-select { background: #1E222B; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18); border-radius: 6px; padding: 2px 6px; height: 22px; font-size: 11px; font-weight: 600; max-width: 130px; }
-  #addon-ti-sticky-main .ti-stk-cta { flex-shrink: 0; background: #FFA301; color: #111111; border: none; border-radius: 10px; padding: 12px 18px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; white-space: nowrap; }
-  #addon-ti-sticky-main .ti-stk-cta:hover { filter: brightness(1.06); }
-  @media screen and (max-width: 420px) {
-    #addon-ti-sticky-main .ti-stk-thumb { width: 38px; height: 38px; }
-    #addon-ti-sticky-main .ti-stk-cta { padding: 11px 13px; font-size: 12px; }
-  }
 
+<div id="shopify-section-addon_ti_related" class="shopify-section">
+<style>
+  #shopify-section-addon_ti_related { --ti-accent: #FFA301; }
+  #shopify-section-addon_ti_related .addon-rel-wrap { max-width: 1220px; margin: 0 auto; }
+  #shopify-section-addon_ti_related .addon-rel-title { text-align: center; font-size: clamp(26px, 3vw, 38px); font-weight: 800; color: #FFFFFF; margin: 0 0 28px; letter-spacing: -0.02em; }
+  #shopify-section-addon_ti_related .addon-rel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  #shopify-section-addon_ti_related .addon-rel-card { display: flex; flex-direction: column; background: #14161C; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; overflow: hidden; text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease; }
+  #shopify-section-addon_ti_related .addon-rel-card:hover { transform: translateY(-3px); border-color: #FFA301; }
+  #shopify-section-addon_ti_related .addon-rel-img { position: relative; aspect-ratio: 1 / 1; background: #0D0F14; overflow: hidden; }
+  #shopify-section-addon_ti_related .addon-rel-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #shopify-section-addon_ti_related .addon-rel-save { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; background: #DC2626; color: #FFFFFF; font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 6px; letter-spacing: 0.03em; }
+  #shopify-section-addon_ti_related .addon-rel-body { padding: 15px 14px 18px; text-align: center; display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-between; }
+  #shopify-section-addon_ti_related .addon-rel-name { font-size: 14.5px; font-weight: 700; color: #FFFFFF; line-height: 1.35; margin: 0; }
+  #shopify-section-addon_ti_related .addon-rel-price { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 14px; }
+  #shopify-section-addon_ti_related .addon-rel-price strong { color: #FFFFFF; font-weight: 800; }
+  #shopify-section-addon_ti_related .addon-rel-price s { color: #9CA3AF; font-size: 12.5px; }
+  @media screen and (max-width: 960px) {
+    #shopify-section-addon_ti_related .addon-rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #shopify-section-addon_ti_related .addon-rel-body { padding: 12px 10px 14px; }
+    #shopify-section-addon_ti_related .addon-rel-name { font-size: 13px; }
+  }
+</style>
+<div class="section section-blends section-full" style="background:#202020;padding:42px 20px;" id="addon-related">
+  <div class="addon-rel-wrap">
+    <h2 class="addon-rel-title">You Might Also Like...</h2>
+    <div class="addon-rel-grid">
+      <a href="https://add-ondesign.com/products/wirelessled" target="_blank" rel="noopener" class="addon-rel-card">
+        <div class="addon-rel-img">
+          <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/addon-anywhere-lights-tesla-interior-ambient-purple.png?v=1775121162" alt="Add-On Anywhere Lights" loading="lazy">
+          <span class="addon-rel-save"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>SAVE 50%</span>
+        </div>
+        <div class="addon-rel-body">
+          <h3 class="addon-rel-name">Add-On® Anywhere Lights</h3>
+          <div class="addon-rel-price"><strong>$32.99</strong><s>$65.98</s></div>
+        </div>
+      </a>
+      <a href="https://add-ondesign.com/products/ledsillpro" target="_blank" rel="noopener" class="addon-rel-card">
+        <div class="addon-rel-img">
+          <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Product_Main_Image.jpg?v=1743668618" alt="Add-On LED Door Sill PRO" loading="lazy">
+          <span class="addon-rel-save"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>SAVE 60%</span>
+        </div>
+        <div class="addon-rel-body">
+          <h3 class="addon-rel-name">Add-On® LED Door Sill PRO</h3>
+          <div class="addon-rel-price"><strong>$49.95</strong><s>$124.88</s></div>
+        </div>
+      </a>
+      <a href="https://add-ondesign.com/products/anyscreenpro" target="_blank" rel="noopener" class="addon-rel-card">
+        <div class="addon-rel-img">
+          <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/HD_main_image_1.png?v=1788539495" alt="Add-On AnyScreen Pro" loading="lazy">
+          <span class="addon-rel-save"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>SAVE 40%</span>
+        </div>
+        <div class="addon-rel-body">
+          <h3 class="addon-rel-name">Add-On AnyScreen Pro®</h3>
+          <div class="addon-rel-price"><strong>$99.99</strong><s>$166.99</s></div>
+        </div>
+      </a>
+      <a href="https://add-ondesign.com/products/add-on-headlightglow-pro" target="_blank" rel="noopener" class="addon-rel-card">
+        <div class="addon-rel-img">
+          <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/headlightglow-pro-headlight-restoration-kit_main.png?v=1791276392" alt="Add-On HeadlightGlow PRO" loading="lazy">
+          <span class="addon-rel-save"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>SAVE 50%</span>
+        </div>
+        <div class="addon-rel-body">
+          <h3 class="addon-rel-name">Add-On® HeadlightGlow PRO</h3>
+          <div class="addon-rel-price"><strong>$39.99</strong><s>$79.98</s></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+<div id="shopify-section-addon_ti_newsletter" class="shopify-section">
+<div class="section section-blends section-full" style="background:#14161C;padding:44px 20px 96px;border-top:1px solid rgba(255,255,255,0.08);" id="addon-newsletter">
+  <div style="max-width:520px;margin:0 auto;text-align:center;">
+    <h3 style="font-size:20px;font-weight:800;color:#FFFFFF;margin:0 0 6px;">Stay Secure</h3>
+    <p style="font-size:13.5px;color:#9CA3AF;margin:0 0 18px;">Get Member-Only deals!</p>
+    <form onsubmit="event.preventDefault();document.getElementById('nl-msg').style.display='block';" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="email" required placeholder="Email" style="width:100%;height:46px;border-radius:10px;background:#20232B;border:1px solid rgba(255,255,255,0.16);color:#FFFFFF;padding:0 14px;font-size:14px;outline:none;">
+      <button type="submit" style="width:100%;height:46px;border-radius:10px;border:none;background:#FFA301;color:#111111;font-size:14px;font-weight:800;cursor:pointer;">Join Now</button>
+      <div id="nl-msg" style="display:none;font-size:13px;color:#4ADE80;font-weight:600;margin-top:4px;">Subscribed — watch your inbox for member-only offers.</div>
+    </form>
+    <div style="margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,0.10);display:flex;flex-direction:column;align-items:center;gap:12px;">
+      <div style="background:#EFEFF1;border-radius:10px;padding:6px 14px;max-width:380px;">
+        <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/gempages_509743918775010179-c2536d43-a929-4255-b265-ef12bd3f678c_1f14525b-e404-4acf-b6ea-8379106114c5.png" alt="Accepted Payment Methods" style="width:100%;height:auto;display:block;">
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:11.5px;color:#9CA3AF;">
+        <span>&copy; 2026, Add-On Design®</span>
+        <span>Privacy policy</span>
+        <span>Refund policy</span>
+        <span>Shipping policy</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<style>/* TrackIt-style Sticky Bottom Offer Bar (Mobile + Desktop) */
+#addon-ti-sticky-main {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: #14161C; border-top: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.50); padding: 9px 14px 11px;
+  transform: translateY(115%); transition: transform 0.24s ease;
+}
+#addon-ti-sticky-main.is-visible { transform: translateY(0); }
+#addon-ti-sticky-main .ti-stk-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#addon-ti-sticky-main .ti-stk-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+#addon-ti-sticky-main .ti-stk-thumb { width: 46px; height: 46px; border-radius: 9px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); flex-shrink: 0; background: #0B0C0F; }
+#addon-ti-sticky-main .ti-stk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#addon-ti-sticky-main .ti-stk-meta { min-width: 0; }
+#addon-ti-sticky-main .ti-stk-title { font-size: 13px; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+#addon-ti-sticky-main .ti-stk-rating { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #D1D5DB; margin: 2px 0; line-height: 1.2; }
+#addon-ti-sticky-main .ti-stk-rating span.stars { color: #FFA301; letter-spacing: 0.5px; }
+#addon-ti-sticky-main .ti-stk-price { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; line-height: 1.2; margin-top: 2px; }
+#addon-ti-sticky-main .ti-stk-price strong { color: #FFFFFF; font-weight: 800; }
+#addon-ti-sticky-main .ti-stk-price s { color: #9CA3AF; font-size: 11px; }
+#addon-ti-sticky-main .ti-stk-save { display: inline-flex; align-items: center; gap: 4px; background: #DC2626; color: #FFFFFF; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.03em; }
+#addon-ti-sticky-main .ti-stk-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+#addon-ti-sticky-main .ti-stk-select { background: #1E222B; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.20); border-radius: 10px; padding: 0 12px; height: 42px; font-size: 12.5px; font-weight: 600; min-width: 112px; max-width: 170px; cursor: pointer; }
+#addon-ti-sticky-main .ti-stk-cta { flex-shrink: 0; background: #FFA301; color: #111111; border: none; border-radius: 10px; height: 42px; padding: 0 20px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; white-space: nowrap; }
+#addon-ti-sticky-main .ti-stk-cta:hover { filter: brightness(1.06); }
+@media screen and (max-width: 600px) {
+  #addon-ti-sticky-main .ti-stk-thumb { width: 38px; height: 38px; }
+  #addon-ti-sticky-main .ti-stk-select { height: 36px; min-width: 82px; max-width: 112px; padding: 0 8px; font-size: 11.5px; border-radius: 8px; }
+  #addon-ti-sticky-main .ti-stk-cta { height: 36px; padding: 0 13px; font-size: 12px; border-radius: 8px; }
+}
 </style>
 <div id="addon-ti-sticky-main">
   <div class="ti-stk-inner">
@@ -2470,37 +2485,32 @@
       <div class="ti-stk-thumb"><img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-real-time-location-tracking-app-5.png?v=1795594914" alt="AnyTrack Pro"></div>
       <div class="ti-stk-meta">
         <div class="ti-stk-title">Add-On AnyTrack Pro®</div>
-        <div class="ti-stk-rating"><span class="stars">★★★★★</span><span>(8,963)</span></div>
-        <div class="ti-stk-price">
-          <strong>$19.95</strong><s>$39.90</s>
-          <select class="ti-stk-select"><option>iOS (Apple)</option><option>Android</option></select>
-        </div>
+        <div class="ti-stk-rating"><span class="stars">★★★★★</span><span>4.7 / 5 (8,963)</span></div>
+        <div class="ti-stk-price"><strong id="stk-price">$19.95</strong><s id="stk-compare">$39.90</s><span class="ti-stk-save" id="stk-save">SAVE 50%</span></div>
       </div>
     </div>
-    <button type="button" class="ti-stk-cta" onclick="document.getElementById('main').scrollIntoView({behavior:'smooth'})">CLAIM OFFER</button>
+    <div class="ti-stk-actions">
+      <select class="ti-stk-select" aria-label="Select pack" onchange="var o=this.value.split('|');document.getElementById('stk-price').textContent=o[0];document.getElementById('stk-compare').textContent=o[1];document.getElementById('stk-save').textContent=o[2];">
+        <option value="$19.95|$39.90|SAVE 50%" selected>2 Pack (Black)</option>
+        <option value="$17.48|$39.90|SAVE 56%">4 Pack (Best Value)</option>
+        <option value="$14.99|$39.90|SAVE 62%">6 Pack (Complete)</option>
+      </select>
+      <button type="button" class="ti-stk-cta" onclick="document.getElementById('hero-atc-btn').scrollIntoView({behavior:'smooth',block:'center'})">CLAIM OFFER</button>
+    </div>
   </div>
 </div>
-
-  <script>
-    function selectPack(el){
-      document.querySelectorAll('.mb-opt').forEach(function(o){ o.style.border='1px solid #E5E7EB'; });
-      el.style.border='2.5px solid #FFA301';
-    }
-    (function(){
-      var s=6485, el=document.getElementById('ti-live-cd');
-      setInterval(function(){
-        s = s>0 ? s-1 : 6485;
-        var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sc=s%60;
-        if(el) el.textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sc).padStart(2,'0');
-      }, 1000);
-      var stk=document.getElementById('addon-ti-sticky-main');
-      var buy=document.getElementById('hero-atc-btn');
-      if(stk && buy && 'IntersectionObserver' in window){
-        new IntersectionObserver(function(es){
-          es.forEach(function(e){ stk.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0); });
-        }, {threshold:0}).observe(buy);
-      }
-    })();
-  </script>
+<script>
+(function(){
+  var stk=document.getElementById('addon-ti-sticky-main'), hero=document.getElementById('main');
+  if(!stk||!hero) return;
+  function chk(){
+    var r=hero.getBoundingClientRect();
+    if(r.bottom < 140 || window.scrollY > 360) stk.classList.add('is-visible');
+    else stk.classList.remove('is-visible');
+  }
+  window.addEventListener('scroll', chk, {passive:true});
+  chk();
+})();
+</script>
 </body>
 </html>
