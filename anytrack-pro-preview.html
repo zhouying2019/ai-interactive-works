@@ -19,24 +19,49 @@
       header { padding: 12px 14px !important; }
       header nav { display:none !important; }
       .addon-mob-burger { display: inline-flex !important; }
-      .section { padding: 52px 16px !important; }
+      .section { padding: 54px 16px !important; }
+    }
+    .hv-dot, .hq-dot { transition: all 0.25s cubic-bezier(0.22,1,0.36,1) !important; border-radius: 50% !important; }
+    .hv-dot.is-active { width: 10px !important; height: 10px !important; border-radius: 50% !important; background: #FFFFFF !important; }
+    .hq-dot.is-active { width: 10px !important; height: 10px !important; border-radius: 50% !important; background: #C865FA !important; }
+    .hero-jump-grid .jump-m { display: none; }
+    @media (max-width: 749px) {
+      #main h1 { font-size: 28px !important; line-height: 1.05 !important; letter-spacing: -0.035em !important; }
+      .hero-lead-txt { font-size: 15px !important; line-height: 1.68 !important; letter-spacing: 0.04em !important; margin: 2px 0 4px !important; }
+      .hero-chks-wrap { gap: 11px !important; margin: 4px 0 !important; }
+      .hero-chk-row { font-size: 14.5px !important; line-height: 1.62 !important; letter-spacing: 0.035em !important; }
+      #hero-hv-track { grid-auto-columns: calc(50% - 5px) !important; }
+      #hero-hv-track > div { aspect-ratio: 9 / 16 !important; }
+      .hv-play-btn { width: 46px !important; height: 46px !important; font-size: 16px !important; }
+      .hq-slide { padding: 14px 15px !important; }
+      .hq-slide p { font-size: 13.5px !important; line-height: 1.42 !important; margin-bottom: 7px !important; }
+      .hq-slide .hq-meta { font-size: 11.5px !important; }
+      .hero-jump-lbl { font-size: 14px !important; font-weight: 600 !important; }
+      .hero-jump-grid { gap: 5px !important; }
+      .hero-jump-grid a { font-size: 11.5px !important; padding: 6px 8.5px !important; }
+      .hero-jump-grid .jump-d { display: none !important; }
+      .hero-jump-grid .jump-m { display: inline !important; }
+    }
+    @media (max-width: 385px) {
+      .hero-jump-grid { gap: 4px !important; }
+      .hero-jump-grid a { font-size: 11px !important; padding: 6px 7.5px !important; }
     }
     @media (max-width: 600px) {
       .addon-pay-row { gap: 4px !important; flex-wrap: nowrap !important; }
       .addon-pay-row svg { width: 34px !important; height: 22px !important; }
       .hero-loved-stats { font-size: 11px !important; gap: 4px !important; }
-      .hero-pills-row { flex-wrap: nowrap !important; gap: 5px !important; width: 100% !important; }
-      .hero-pill-item { flex: 1 !important; min-width: 0 !important; justify-content: center !important; padding: 6px 5px !important; font-size: 10.5px !important; gap: 4px !important; white-space: nowrap !important; border-radius: 10px !important; }
-      .hero-pill-item svg { width: 12px !important; height: 12px !important; }
+      .hero-pills-row { flex-wrap: nowrap !important; gap: 6px !important; width: 100% !important; margin: 2px 0 4px !important; }
+      .hero-pill-item { flex: 1 !important; min-width: 0 !important; justify-content: center !important; padding: 10px 5px !important; font-size: 11px !important; gap: 4px !important; white-space: nowrap !important; border-radius: 14px !important; }
+      .hero-pill-item svg { width: 13px !important; height: 13px !important; }
       .hero-social-pill { margin-left: 0 !important; margin-right: 0 !important; font-size: 12px !important; padding: 5px 11px !important; }
       .addon-topbar { font-size: 13px !important; padding: 6px 10px !important; justify-content: space-between !important; }
       .addon-topbar-box { min-width: 32px !important; font-size: 12px !important; }
       .addon-hdr-cur { display: none !important; }
     }
-    @media (max-width: 420px) {
-      .hero-pills-row { gap: 3px !important; }
-      .hero-pill-item { padding: 5px 3px !important; font-size: 9.3px !important; gap: 3px !important; }
-      .hero-pill-item svg { width: 11px !important; height: 11px !important; }
+    @media (max-width: 390px) {
+      .hero-pills-row { gap: 5px !important; }
+      .hero-pill-item { padding: 9px 3px !important; font-size: 10.2px !important; gap: 3px !important; }
+      .hero-pill-item svg { width: 12px !important; height: 12px !important; }
       .addon-topbar { font-size: 11px !important; padding: 6px 8px !important; gap: 6px !important; }
       .addon-topbar-box { min-width: 28px !important; font-size: 11px !important; }
     }
@@ -92,17 +117,17 @@
         <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#F3F4F6;">
           <span style="color:#FFC107;">★★★★★</span><span>(8,963) reviews</span>
         </div>
-        <p style="font-size:16px;color:#C4C9D4;line-height:1.5;margin:-2px 0 2px;">Live and reliable tracking that you can trust. No monthly fees, no charging, no complex setup.</p>
+        <p class="hero-lead-txt" style="font-size:16px;color:#C4C9D4;line-height:1.5;margin:-2px 0 2px;">Live and reliable tracking that you can trust. No monthly fees, no charging, no complex setup.</p>
         <div class="hero-pills-row" style="display:flex;flex-wrap:wrap;gap:8px;">
           <span class="hero-pill-item" style="display:inline-flex;align-items:center;gap:6px;background:#14161C;border:1px solid rgba(255,255,255,0.14);color:#F3F4F6;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C865FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>Tracked Shipping</span></span>
           <span class="hero-pill-item" style="display:inline-flex;align-items:center;gap:6px;background:#14161C;border:1px solid rgba(255,255,255,0.14);color:#F3F4F6;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C865FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>iOS &amp; Android</span></span>
           <span class="hero-pill-item" style="display:inline-flex;align-items:center;gap:6px;background:#14161C;border:1px solid rgba(255,255,255,0.14);color:#F3F4F6;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C865FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>30-Day Return</span></span>
         </div>
-        <div style="display:flex;flex-direction:column;gap:9px;margin:2px 0;">
-          <div style="display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:500;color:#F3F4F6;line-height:1.45;"><span style="width:20px;height:20px;border-radius:50%;background:#00C805;border:none;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;">✓</span><span>No Alerts — Stays Hidden &amp; Undetectable</span></div>
-          <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#F3F4F6;line-height:1.35;"><span style="width:20px;height:20px;border-radius:50%;background:#00C805;border:none;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;">✓</span><span>Live Tracking — Real-Time Location</span></div>
-          <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#F3F4F6;line-height:1.35;"><span style="width:20px;height:20px;border-radius:50%;background:#00C805;border:none;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;">✓</span><span>Installs in Seconds — Zero Wires</span></div>
-          <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#F3F4F6;line-height:1.35;"><span style="width:20px;height:20px;border-radius:50%;background:#00C805;border:none;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;">✓</span><span>Zero Monthly Fees — Track for Life</span></div>
+        <div class="hero-chks-wrap" style="display:flex;flex-direction:column;gap:9px;margin:2px 0;">
+          <div class="hero-chk-row" style="display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:500;color:#F3F4F6;line-height:1.45;"><span style="width:20px;height:20px;border-radius:50%;background:#00C805;border:none;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;">✓</span><span>No Alerts — Stays Hidden &amp; Undetectable</span></div>
+          <div class="hero-chk-row" style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#F3F4F6;line-height:1.35;"><span style="width:20px;height:20px;border-radius:50%;background:#00C805;border:none;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;">✓</span><span>Live Tracking — Real-Time Location</span></div>
+          <div class="hero-chk-row" style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#F3F4F6;line-height:1.35;"><span style="width:20px;height:20px;border-radius:50%;background:#00C805;border:none;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;">✓</span><span>Installs in Seconds — Zero Wires</span></div>
+          <div class="hero-chk-row" style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#F3F4F6;line-height:1.35;"><span style="width:20px;height:20px;border-radius:50%;background:#00C805;border:none;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;">✓</span><span>Zero Monthly Fees — Track for Life</span></div>
         </div>
         <div class="hero-social-pill" style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:none;border-radius:8px;padding:5px 12px;font-size:12px;color:#000000;width:fit-content;box-shadow:0 4px 6px rgba(0,0,0,0.14);">
           <span style="display:inline-flex;align-items:center;">
@@ -266,35 +291,35 @@
             <div id="hero-hv-track" style="display:grid;grid-auto-flow:column;grid-auto-columns:calc(33.333% - 7px);gap:10px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;">
               <div style="position:relative;aspect-ratio:9/15;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);background:#0E1014;">
                 <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/CR_3.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;">▶</div>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;" class="hv-play-btn">▶</div>
               </div>
               <div style="position:relative;aspect-ratio:9/15;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);background:#0E1014;">
                 <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_review_6.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;">▶</div>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;" class="hv-play-btn">▶</div>
               </div>
               <div style="position:relative;aspect-ratio:9/15;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);background:#0E1014;">
                 <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_review_9.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;">▶</div>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;" class="hv-play-btn">▶</div>
               </div>
               <div style="position:relative;aspect-ratio:9/15;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);background:#0E1014;">
                 <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/ugc_tracker_review.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;">▶</div>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;" class="hv-play-btn">▶</div>
               </div>
               <div style="position:relative;aspect-ratio:9/15;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);background:#0E1014;">
                 <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/on_bag_review.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;">▶</div>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;" class="hv-play-btn">▶</div>
               </div>
               <div style="position:relative;aspect-ratio:9/15;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);background:#0E1014;">
                 <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_review_11.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;">▶</div>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(15,16,20,0.82);border:1.5px solid #C865FA;color:#fff;display:grid;place-items:center;font-size:13px;" class="hv-play-btn">▶</div>
               </div>
             </div>
             <button type="button" onclick="scrollHv(1)" aria-label="Next videos" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border-radius:50%;background:rgba(15,16,20,0.86);border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;">›</button>
           </div>
-          <div style="display:flex;justify-content:center;gap:7px;margin-top:9px;">
-            <span class="hv-dot" onclick="document.getElementById('hero-hv-track').scrollTo({left:0,behavior:'smooth'})" style="width:7px;height:7px;border-radius:50%;background:#FFFFFF;cursor:pointer;"></span>
-            <span class="hv-dot" onclick="document.getElementById('hero-hv-track').scrollTo({left:160,behavior:'smooth'})" style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.28);cursor:pointer;"></span>
-            <span class="hv-dot" onclick="document.getElementById('hero-hv-track').scrollTo({left:320,behavior:'smooth'})" style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.28);cursor:pointer;"></span>
+          <div style="display:flex;justify-content:center;align-items:center;gap:7px;margin-top:9px;height:14px;">
+            <span class="hv-dot is-active" onclick="document.getElementById('hero-hv-track').scrollTo({left:0,behavior:'smooth'})" style="width:6px;height:6px;border-radius:50%;background:#FFFFFF;cursor:pointer;"></span>
+            <span class="hv-dot" onclick="document.getElementById('hero-hv-track').scrollTo({left:190,behavior:'smooth'})" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.28);cursor:pointer;"></span>
+            <span class="hv-dot" onclick="document.getElementById('hero-hv-track').scrollTo({left:380,behavior:'smooth'})" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.28);cursor:pointer;"></span>
           </div>
         </div>
         <div id="hero-mq-wrap" style="margin-top:2px;overflow:hidden;min-width:0;max-width:100%;width:100%;">
@@ -303,35 +328,35 @@
               <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/women_customer_2-modified.png" alt="Melissa D." style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;border:1.5px solid rgba(200,101,250,0.55);flex-shrink:0;">
               <div>
                 <p style="margin:0 0 8px;font-size:13.5px;color:#E5E7EB;line-height:1.52;">“This tiny tracker saved my ride! Zero monthly fees and setup took under a minute — just genius.”</p>
-                <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9CA3AF;font-style:italic;"><strong style="color:#fff;font-style:italic;">Melissa D.</strong><span style="font-style:normal;width:14px;height:14px;border-radius:50%;background:#C865FA;color:#fff;font-size:9px;font-weight:800;display:inline-grid;place-items:center;">✓</span><span style="font-style:normal;color:#FFC107;">★★★★★</span><span style="font-style:italic;">- 6 Days Ago</span></div>
+                <div class="hq-meta" style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9CA3AF;font-style:italic;"><strong style="color:#fff;font-style:italic;">Melissa D.</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.88 116.87" width="13" height="13" aria-hidden="true" style="display:block;flex-shrink:0;"><polygon fill="#0075FF" fill-rule="evenodd" points="61.37 8.24 80.43 0 90.88 17.79 111.15 22.32 109.15 42.85 122.88 58.43 109.2 73.87 111.15 94.55 91 99 80.43 116.87 61.51 108.62 42.45 116.87 32 99.08 11.73 94.55 13.73 74.01 0 58.43 13.68 42.99 11.73 22.32 31.88 17.87 42.45 0 61.37 8.24 61.37 8.24"/><path fill="#ffffff" d="M37.92,65c-6.07-6.53,3.25-16.26,10-10.1,2.38,2.17,5.84,5.34,8.24,7.49L74.66,39.66C81.1,33,91.27,42.78,84.91,49.48L61.67,77.2a7.13,7.13,0,0,1-9.9.44C47.83,73.89,42.05,68.5,37.92,65Z"/></svg><span style="font-style:normal;color:#FFC107;">★★★★★</span><span style="font-style:italic;">- 6 Days Ago</span></div>
               </div>
             </div>
             <div class="hq-slide" style="flex:0 0 100%;width:100%;box-sizing:border-box;background:#14161C;border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:15px 17px;display:flex;align-items:center;gap:14px;">
               <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Female.png" alt="Hannah M." style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;border:1.5px solid rgba(200,101,250,0.55);flex-shrink:0;">
               <div>
                 <p style="margin:0 0 8px;font-size:13.5px;color:#E5E7EB;line-height:1.52;">“Snapped it under my car seat in 10 seconds. Shows up right inside Find My with zero subscription.”</p>
-                <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9CA3AF;font-style:italic;"><strong style="color:#fff;font-style:italic;">Hannah M.</strong><span style="font-style:normal;width:14px;height:14px;border-radius:50%;background:#C865FA;color:#fff;font-size:9px;font-weight:800;display:inline-grid;place-items:center;">✓</span><span style="font-style:normal;color:#FFC107;">★★★★★</span><span style="font-style:italic;">- 4 Days Ago</span></div>
+                <div class="hq-meta" style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9CA3AF;font-style:italic;"><strong style="color:#fff;font-style:italic;">Hannah M.</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.88 116.87" width="13" height="13" aria-hidden="true" style="display:block;flex-shrink:0;"><polygon fill="#0075FF" fill-rule="evenodd" points="61.37 8.24 80.43 0 90.88 17.79 111.15 22.32 109.15 42.85 122.88 58.43 109.2 73.87 111.15 94.55 91 99 80.43 116.87 61.51 108.62 42.45 116.87 32 99.08 11.73 94.55 13.73 74.01 0 58.43 13.68 42.99 11.73 22.32 31.88 17.87 42.45 0 61.37 8.24 61.37 8.24"/><path fill="#ffffff" d="M37.92,65c-6.07-6.53,3.25-16.26,10-10.1,2.38,2.17,5.84,5.34,8.24,7.49L74.66,39.66C81.1,33,91.27,42.78,84.91,49.48L61.67,77.2a7.13,7.13,0,0,1-9.9.44C47.83,73.89,42.05,68.5,37.92,65Z"/></svg><span style="font-style:normal;color:#FFC107;">★★★★★</span><span style="font-style:italic;">- 4 Days Ago</span></div>
               </div>
             </div>
             <div class="hq-slide" style="flex:0 0 100%;width:100%;box-sizing:border-box;background:#14161C;border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:15px 17px;display:flex;align-items:center;gap:14px;">
               <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_17-modified.webp" alt="David K." style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;border:1.5px solid rgba(200,101,250,0.55);flex-shrink:0;">
               <div>
                 <p style="margin:0 0 8px;font-size:13.5px;color:#E5E7EB;line-height:1.52;">“Bought the 4-pack for our family cars and motorbike. Magnet is rock-solid even on rough roads.”</p>
-                <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9CA3AF;font-style:italic;"><strong style="color:#fff;font-style:italic;">David K.</strong><span style="font-style:normal;width:14px;height:14px;border-radius:50%;background:#C865FA;color:#fff;font-size:9px;font-weight:800;display:inline-grid;place-items:center;">✓</span><span style="font-style:normal;color:#FFC107;">★★★★★</span><span style="font-style:italic;">- 2 Days Ago</span></div>
+                <div class="hq-meta" style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9CA3AF;font-style:italic;"><strong style="color:#fff;font-style:italic;">David K.</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.88 116.87" width="13" height="13" aria-hidden="true" style="display:block;flex-shrink:0;"><polygon fill="#0075FF" fill-rule="evenodd" points="61.37 8.24 80.43 0 90.88 17.79 111.15 22.32 109.15 42.85 122.88 58.43 109.2 73.87 111.15 94.55 91 99 80.43 116.87 61.51 108.62 42.45 116.87 32 99.08 11.73 94.55 13.73 74.01 0 58.43 13.68 42.99 11.73 22.32 31.88 17.87 42.45 0 61.37 8.24 61.37 8.24"/><path fill="#ffffff" d="M37.92,65c-6.07-6.53,3.25-16.26,10-10.1,2.38,2.17,5.84,5.34,8.24,7.49L74.66,39.66C81.1,33,91.27,42.78,84.91,49.48L61.67,77.2a7.13,7.13,0,0,1-9.9.44C47.83,73.89,42.05,68.5,37.92,65Z"/></svg><span style="font-style:normal;color:#FFC107;">★★★★★</span><span style="font-style:italic;">- 2 Days Ago</span></div>
               </div>
             </div>
           </div>
-          <div style="display:flex;justify-content:center;gap:6px;margin-top:8px;">
-            <button type="button" class="hq-dot" onclick="showHq(0)" style="width:7px;height:7px;padding:0;border-radius:50%;border:none;background:#C865FA;cursor:pointer;"></button>
-            <button type="button" class="hq-dot" onclick="showHq(1)" style="width:7px;height:7px;padding:0;border-radius:50%;border:none;background:rgba(255,255,255,0.25);cursor:pointer;"></button>
-            <button type="button" class="hq-dot" onclick="showHq(2)" style="width:7px;height:7px;padding:0;border-radius:50%;border:none;background:rgba(255,255,255,0.25);cursor:pointer;"></button>
+          <div style="display:flex;justify-content:center;align-items:center;gap:7px;margin-top:8px;height:14px;">
+            <button type="button" class="hq-dot is-active" onclick="showHq(0)" style="width:6px;height:6px;padding:0;border-radius:50%;border:none;background:#C865FA;cursor:pointer;"></button>
+            <button type="button" class="hq-dot" onclick="showHq(1)" style="width:6px;height:6px;padding:0;border-radius:50%;border:none;background:rgba(255,255,255,0.28);cursor:pointer;"></button>
+            <button type="button" class="hq-dot" onclick="showHq(2)" style="width:6px;height:6px;padding:0;border-radius:50%;border:none;background:rgba(255,255,255,0.28);cursor:pointer;"></button>
           </div>
         </div>
         <div style="margin-top:4px;">
-          <div style="font-size:12px;font-weight:700;color:#FFFFFF;margin-bottom:8px;">Jump to:</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <div class="hero-jump-lbl" style="font-size:13.5px;font-weight:600;color:#FFFFFF;margin-bottom:8px;">Jump to:</div>
+          <div class="hero-jump-grid" style="display:flex;flex-wrap:wrap;gap:6px;">
             <a href="#addon-how-it-works" style="font-size:13.5px;font-weight:600;color:#F3F4F6;background:#14161C;border:1px solid rgba(255,255,255,0.16);padding:8px 14px;border-radius:99px;text-decoration:none;white-space:nowrap;">↓ How it works</a>
-            <a href="#addon-compare" style="font-size:13.5px;font-weight:600;color:#F3F4F6;background:#14161C;border:1px solid rgba(255,255,255,0.16);padding:8px 14px;border-radius:99px;text-decoration:none;white-space:nowrap;">↓ AnyTrack Pro vs others</a>
+            <a href="#addon-compare" style="font-size:13.5px;font-weight:600;color:#F3F4F6;background:#14161C;border:1px solid rgba(255,255,255,0.16);padding:8px 14px;border-radius:99px;text-decoration:none;white-space:nowrap;"><span class="jump-d">↓ AnyTrack Pro vs others</span><span class="jump-m">↓ Compare</span></a>
             <a href="#addon-reviews" style="font-size:13.5px;font-weight:600;color:#F3F4F6;background:#14161C;border:1px solid rgba(255,255,255,0.16);padding:8px 14px;border-radius:99px;text-decoration:none;white-space:nowrap;">↓ Reviews</a>
             <a href="#addon-faq" style="font-size:13.5px;font-weight:600;color:#F3F4F6;background:#14161C;border:1px solid rgba(255,255,255,0.16);padding:8px 14px;border-radius:99px;text-decoration:none;white-space:nowrap;">↓ FAQs</a>
           </div>
@@ -356,7 +381,7 @@
             function syncHv(){
               var max = Math.max(1, tr.scrollWidth - tr.clientWidth);
               var idx = Math.round((tr.scrollLeft / max) * (dots.length - 1));
-              dots.forEach(function(d,i){ d.style.background = (i===idx?'#FFFFFF':'rgba(255,255,255,0.28)'); });
+              dots.forEach(function(d,i){ d.classList.toggle('is-active', i===idx); d.style.background = (i===idx?'#FFFFFF':'rgba(255,255,255,0.28)'); });
             }
             tr.addEventListener('scroll', syncHv, {passive:true});
             dots.forEach(function(d,i){
@@ -371,7 +396,7 @@
             hqCur = (n + 3) % 3;
             var tr=document.getElementById('hq-track'), d=document.querySelectorAll('#hero-mq-wrap .hq-dot');
             if(tr) tr.style.transform = 'translateX(-' + (hqCur * 100) + '%)';
-            d.forEach(function(el,i){ el.style.background = (i===hqCur?'#C865FA':'rgba(255,255,255,0.25)'); });
+            d.forEach(function(el,i){ el.classList.toggle('is-active', i===hqCur); el.style.background = (i===hqCur?'#C865FA':'rgba(255,255,255,0.25)'); });
           }
           function resetHqTimer(){ clearInterval(hqTimer); hqTimer = setInterval(function(){ showHq(hqCur + 1); }, 5500); }
           showHq(0); resetHqTimer();
@@ -544,7 +569,14 @@
     #shopify-section-addon_ti_split .addon-ti-split { grid-template-columns: 1fr; gap: 32px; }
     #shopify-section-addon_ti_split .addon-ti-media-card { order: -1; aspect-ratio: auto; height: auto; }
     #shopify-section-addon_ti_split .ti-anim-stage { padding: 30px 16px; min-height: 390px; }
-    #shopify-section-addon_ti_split .ti-anim-phone { width: 226px; height: 356px; }
+    #shopify-section-addon_ti_split .ti-anim-phone { width: 210px; height: 434px; }
+  }
+  @media screen and (max-width: 749px) {
+    #shopify-section-addon_ti_split .addon-ti-heading { font-size: 30px; line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 14px; }
+    #shopify-section-addon_ti_split .addon-ti-lead { font-size: 15px; line-height: 1.55; margin-bottom: 24px; }
+    #shopify-section-addon_ti_split .addon-ti-feat { padding: 15px 0; gap: 14px; }
+    #shopify-section-addon_ti_split .addon-ti-feat-title { font-size: 15.5px; }
+    #shopify-section-addon_ti_split .addon-ti-feat-desc { font-size: 14.5px; line-height: 1.5; }
     #shopify-section-addon_ti_split .ti-anim-tracker { bottom: 22px; right: 10%; width: 96px; }
   }
 </style>
@@ -882,24 +914,28 @@
   #shopify-section-addon_ti_compare .addon-cmp-csub { font-size: 11.5px; color: #9CA3AF; font-weight: 400; line-height: 1.25; }
 
   @media screen and (max-width: 749px) {
+    #shopify-section-addon_ti_compare .addon-cmp-head { margin: 0 auto 30px; }
+    #shopify-section-addon_ti_compare .addon-cmp-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.03em; }
+    #shopify-section-addon_ti_compare .addon-cmp-sub { font-size: 15px; line-height: 1.55; }
     #shopify-section-addon_ti_compare .addon-cmp-scroll { overflow: visible; padding-top: 6px; }
     #shopify-section-addon_ti_compare .addon-cmp-table { --vs-col: 70px; }
     #shopify-section-addon_ti_compare .addon-cmp-win-bg { border-radius: 22px; }
     #shopify-section-addon_ti_compare .addon-cmp-thumb { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 4px; }
     #shopify-section-addon_ti_compare .addon-cmp-thumb svg { width: 88%; height: 88%; }
     #shopify-section-addon_ti_compare .addon-cmp-headcell { padding: 14px 3px 12px; }
-    #shopify-section-addon_ti_compare .addon-cmp-headcell strong { font-size: 10.5px; line-height: 1.2; }
-    #shopify-section-addon_ti_compare .addon-cmp-headcell span { font-size: 9px; line-height: 1.2; }
-    #shopify-section-addon_ti_compare .addon-cmp-cell { padding: 13px 3px; font-size: 11.5px; line-height: 1.3; }
+    #shopify-section-addon_ti_compare .addon-cmp-headcell strong { font-size: 12px; line-height: 1.22; }
+    #shopify-section-addon_ti_compare .addon-cmp-headcell span { font-size: 10px; line-height: 1.25; }
+    #shopify-section-addon_ti_compare .addon-cmp-cell { padding: 13px 3px; font-size: 13px; line-height: 1.3; }
     #shopify-section-addon_ti_compare .addon-cmp-cell:first-child { padding: 13px 6px 13px 0; }
-    #shopify-section-addon_ti_compare .addon-cmp-fsub { font-size: 10.5px; }
-    #shopify-section-addon_ti_compare .addon-cmp-csub { font-size: 9.5px; }
-    #shopify-section-addon_ti_compare .ti-yes { width: 24px; height: 24px; }
-    #shopify-section-addon_ti_compare .ti-yes svg { width: 13px; height: 13px; }
+    #shopify-section-addon_ti_compare .addon-cmp-cell:first-child strong { font-size: 13px; font-weight: 700; line-height: 1.3; }
+    #shopify-section-addon_ti_compare .addon-cmp-fsub { font-size: 11px; line-height: 1.35; }
+    #shopify-section-addon_ti_compare .addon-cmp-csub { font-size: 10px; line-height: 1.25; }
+    #shopify-section-addon_ti_compare .ti-yes { width: 26px; height: 26px; }
+    #shopify-section-addon_ti_compare .ti-yes svg { width: 14px; height: 14px; }
     #shopify-section-addon_ti_compare .ti-muted-yes,
-    #shopify-section-addon_ti_compare .ti-no { width: 22px; height: 22px; }
+    #shopify-section-addon_ti_compare .ti-no { width: 24px; height: 24px; }
     #shopify-section-addon_ti_compare .ti-muted-yes svg,
-    #shopify-section-addon_ti_compare .ti-no svg { width: 11px; height: 11px; }
+    #shopify-section-addon_ti_compare .ti-no svg { width: 12px; height: 12px; }
   }
 </style>
 
@@ -1193,11 +1229,16 @@
   }
 
   @media screen and (max-width: 749px) {
+    #shopify-section-addon_ti_network .addon-net-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.03em; }
+    #shopify-section-addon_ti_network .addon-net-sub { font-size: 15px; }
     #shopify-section-addon_ti_network .addon-net-box { padding: 28px 14px 26px; border-radius: 18px; }
     #shopify-section-addon_ti_network .addon-net-phone { max-width: 270px; margin-bottom: 16px; }
-    #shopify-section-addon_ti_network .addon-net-tab { flex-direction: column; text-align: center; padding: 9px 4px 11px; gap: 5px; }
-    #shopify-section-addon_ti_network .addon-net-label { font-size: 11px; white-space: normal; }
-    #shopify-section-addon_ti_network .addon-net-stepbody { font-size: 13.5px; line-height: 1.5; }
+    #shopify-section-addon_ti_network .addon-net-tabs { padding: 5px; gap: 4px; border-radius: 18px; }
+    #shopify-section-addon_ti_network .addon-net-tab { flex-direction: column; justify-content: flex-start; text-align: center; padding: 10px 4px 12px; gap: 6px; border-radius: 13px; }
+    #shopify-section-addon_ti_network .addon-net-num { width: 26px; height: 26px; font-size: 12px; }
+    #shopify-section-addon_ti_network .addon-net-label { font-size: 12px; line-height: 1.2; white-space: normal; }
+    #shopify-section-addon_ti_network .addon-net-caption { margin: 18px auto 0; min-height: 60px; }
+    #shopify-section-addon_ti_network .addon-net-stepbody { font-size: 14.5px; line-height: 1.5; font-weight: 500; }
   }
 </style>
 
@@ -1318,7 +1359,7 @@
     position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 44px;
   }
   #shopify-section-addon_ti_timeline .addon-tl-track {
-    position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px;
+    position: absolute; left: 21px; top: 22px; bottom: 24px; width: 2px;
     background: rgba(255, 255, 255, 0.14); z-index: 0; border-radius: 2px; overflow: hidden; pointer-events: none;
   }
   #shopify-section-addon_ti_timeline .addon-tl-fill {
@@ -1328,7 +1369,7 @@
   }
   #shopify-section-addon_ti_timeline .addon-tl-item { position: relative; display: flex; gap: 24px; align-items: flex-start; }
   #shopify-section-addon_ti_timeline .addon-tl-dot {
-    flex: 0 0 48px; height: 48px; border-radius: 50%; background: #1C2029;
+    flex: 0 0 44px; height: 44px; border-radius: 50%; background: #1C2029;
     border: 1.5px solid rgba(255, 255, 255, 0.16); color: #6B7280;
     display: grid; place-items: center; z-index: 1;
     transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
@@ -1338,13 +1379,16 @@
     box-shadow: 0 0 0 6px rgba(200, 101, 250, 0.16); transform: scale(1.03);
   }
   #shopify-section-addon_ti_timeline .addon-tl-copy { flex: 1; padding-top: 2px; }
-  #shopify-section-addon_ti_timeline .addon-tl-copy h4 { font-size: 22.8px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 700; color: #FFFFFF; margin: 0 0 6px; transition: color 0.28s ease; }
+  #shopify-section-addon_ti_timeline .addon-tl-copy h4 { font-size: 22px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 700; color: #FFFFFF; margin: 4px 0 8px; transition: color 0.28s ease; }
   #shopify-section-addon_ti_timeline .addon-tl-item:not(.is-on) .addon-tl-copy h4 { color: #9CA3AF; }
-  #shopify-section-addon_ti_timeline .addon-tl-copy p { font-size: 14.5px; color: #C4C9D4; margin: 0; line-height: 1.55; transition: color 0.28s ease; }
+  #shopify-section-addon_ti_timeline .addon-tl-copy p { font-size: 15.5px; color: #C4C9D4; margin: 0; line-height: 1.55; max-width: 440px; transition: color 0.28s ease; }
   #shopify-section-addon_ti_timeline .addon-tl-item:not(.is-on) .addon-tl-copy p { color: #6B7280; }
   @media screen and (max-width: 749px) {
-    #shopify-section-addon_ti_timeline .addon-tl-wrap { grid-template-columns: 1fr; gap: 28px; }
-    #shopify-section-addon_ti_timeline .addon-tl-list { gap: 22px; }
+    #shopify-section-addon_ti_timeline .addon-tl-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.03em; }
+    #shopify-section-addon_ti_timeline .addon-tl-sub { font-size: 15px; }
+    #shopify-section-addon_ti_timeline .addon-tl-wrap { grid-template-columns: 1fr; gap: 34px; }
+    #shopify-section-addon_ti_timeline .addon-tl-list { gap: 30px; margin-top: 28px; }
+    #shopify-section-addon_ti_timeline .addon-tl-item { gap: 18px; }
   }
 </style>
 <div class="section section-blends section-full" style="background:#202020;padding:72px 24px;" id="addon-how-it-works">
@@ -1648,15 +1692,18 @@
 
   #shopify-section-addon_ti_specs .addon-hub-disclaimer { margin-top: 22px; text-align: center; font-size: 11.5px; color: #6B7280; line-height: 1.45; }
   @media screen and (max-width: 820px) {
-    #shopify-section-addon_ti_specs .addon-hub-stage { grid-template-columns: 1fr 1fr; gap: 10px; }
+    #shopify-section-addon_ti_specs .addon-hub-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.03em; }
+    #shopify-section-addon_ti_specs .addon-hub-sub { font-size: 15px; }
+    #shopify-section-addon_ti_specs .addon-hub-stage { grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
     #shopify-section-addon_ti_specs .addon-hub-arcs { display: none; }
-    #shopify-section-addon_ti_specs .addon-hub-center { grid-column: 1 / -1; order: -1; max-width: 280px; margin: 0 auto 12px; }
+    #shopify-section-addon_ti_specs .addon-hub-center { grid-column: 1 / -1; order: -1; max-width: 240px; margin: 0 auto 14px; }
+    #shopify-section-addon_ti_specs .addon-hub-phone { zoom: 0.80; }
+    #shopify-section-addon_ti_specs .addon-hub-disclaimer { font-size: 12.5px; line-height: 1.5; max-width: 340px; margin: 26px auto 0; }
     #shopify-section-addon_ti_specs .addon-hub-img { aspect-ratio: 1 / 1.1; border-radius: 20px; }
-    #shopify-section-addon_ti_specs .addon-hub-col { gap: 10px; }
-    #shopify-section-addon_ti_specs .addon-spec-btn { padding: 12px 12px; gap: 10px; }
-  }
-  @media screen and (max-width: 520px) {
-    #shopify-section-addon_ti_specs .addon-hub-stage { grid-template-columns: 1fr; gap: 10px; }
+    #shopify-section-addon_ti_specs .addon-hub-col { display: contents; }
+    #shopify-section-addon_ti_specs .addon-spec-btn { padding: 13px 12px; gap: 10px; flex-direction: column; border-radius: 16px; }
+    #shopify-section-addon_ti_specs .addon-spec-title { font-size: 14.5px; }
+    #shopify-section-addon_ti_specs .addon-spec-sub { font-size: 12.5px; line-height: 1.38; }
   }
 </style>
 
@@ -2052,9 +2099,12 @@
   }
 
   @media screen and (max-width: 749px) {
-    #shopify-section-addon_ti_usecases .addon-uc-track { grid-auto-columns: 78%; gap: 12px; }
-    #shopify-section-addon_ti_usecases .addon-uc-card { min-height: 290px; padding: 14px; }
-    #shopify-section-addon_ti_usecases .addon-uc-bot h4 { font-size: 16px; }
+    #shopify-section-addon_ti_usecases .addon-uc-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.03em; }
+    #shopify-section-addon_ti_usecases .addon-uc-track { grid-auto-columns: 72%; gap: 14px; }
+    #shopify-section-addon_ti_usecases .addon-uc-card { min-height: 250px; height: 250px; padding: 20px 18px; border-radius: 24px; }
+    #shopify-section-addon_ti_usecases .addon-uc-ico { width: 44px; height: 44px; border-radius: 12px; }
+    #shopify-section-addon_ti_usecases .addon-uc-bot h4 { font-size: 20px; line-height: 1.2; margin-bottom: 5px; }
+    #shopify-section-addon_ti_usecases .addon-uc-bot p { font-size: 13.5px; line-height: 1.42; }
   }
 </style>
 
@@ -2197,30 +2247,29 @@
   #shopify-section-addon_ti_reviews .addon-q-card {
     background: #14161C;
     border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 12px;
-    padding: 16px 14px 14px;
-    text-align: center;
+    border-radius: 10px;
+    padding: 18px 16px 16px;
+    min-height: 178px;
+    text-align: left;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     scroll-snap-align: start;
   }
 
   #shopify-section-addon_ti_reviews .addon-q-stars {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 3px;
-    color: #FFC107;
-    font-size: 14px;
+    justify-content: flex-start;
+    gap: 2px;
   }
 
   #shopify-section-addon_ti_reviews .addon-q-title {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 700;
     color: #FFFFFF;
-    margin: 7px 0 4px;
+    margin: 11px 0 4px;
     line-height: 1.3;
     white-space: nowrap;
     overflow: hidden;
@@ -2228,30 +2277,32 @@
   }
 
   #shopify-section-addon_ti_reviews .addon-q-body {
-    font-size: 12.2px;
+    font-size: 14px;
     color: #D1D5DB;
-    line-height: 1.48;
+    line-height: 1.45;
     margin: 0;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
 
   #shopify-section-addon_ti_reviews .addon-q-meta {
-    font-size: 11px;
+    font-size: 12.5px;
     color: #9CA3AF;
     display: flex;
-    justify-content: center;
-    gap: 5px;
+    justify-content: flex-start;
+    gap: 4px;
     border-top: none;
-    padding-top: 2px;
+    padding-top: 6px;
   }
-  #shopify-section-addon_ti_reviews .addon-rev-summary { text-align: center; margin: 14px auto 34px; }
-  #shopify-section-addon_ti_reviews .addon-rev-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; }
-  #shopify-section-addon_ti_reviews .addon-rev-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.25); }
-  #shopify-section-addon_ti_reviews .addon-rev-dots span.is-on { background: #22C55E; }
-  #shopify-section-addon_ti_reviews .addon-rev-rate { font-size: 12.5px; color: #D1D5DB; margin: 0; }
+  #shopify-section-addon_ti_reviews .addon-rev-summary { text-align: center; margin: 16px auto 34px; }
+  #shopify-section-addon_ti_reviews .addon-rev-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 16px; }
+  #shopify-section-addon_ti_reviews .addon-rev-mnav { display: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: #141414; color: #FFFFFF; font-size: 16px; place-items: center; cursor: pointer; flex-shrink: 0; }
+  #shopify-section-addon_ti_reviews .addon-rev-dots { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  #shopify-section-addon_ti_reviews .addon-rev-dots span { width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.25); transition: all 0.28s ease; }
+  #shopify-section-addon_ti_reviews .addon-rev-dots span.is-on { width: 22px; background: #C865FA; }
+  #shopify-section-addon_ti_reviews .addon-rev-rate { font-size: 14px; line-height: 1.45; max-width: 310px; color: #E5E7EB; margin: 0 auto; }
 
   #shopify-section-addon_ti_reviews .addon-wall-grid {
     columns: 4 230px;
@@ -2300,7 +2351,8 @@
 
   @media screen and (max-width: 749px) {
     #shopify-section-addon_ti_reviews .addon-rev-qnav { display: none; }
-    #shopify-section-addon_ti_reviews .addon-rev-quotes { grid-auto-columns: 78%; gap: 12px; margin-bottom: 14px; }
+    #shopify-section-addon_ti_reviews .addon-rev-mnav { display: grid; }
+    #shopify-section-addon_ti_reviews .addon-rev-quotes { grid-auto-columns: 76%; gap: 14px; margin-bottom: 14px; }
     #shopify-section-addon_ti_reviews .addon-wall-grid { columns: 2 140px; column-gap: 10px; }
     #shopify-section-addon_ti_reviews .addon-wall-card { margin-bottom: 10px; border-radius: 12px; }
     #shopify-section-addon_ti_reviews .addon-wall-body { padding: 10px 11px; }
@@ -2319,7 +2371,7 @@
       <div class="addon-rev-quotes" id="rev-q-track">
       <div class="addon-q-card">
         <div>
-          <div class="addon-q-stars">★★★★★</div>
+          <div class="addon-q-stars" aria-label="5 out of 5 stars"><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i></div>
           <h3 class="addon-q-title">No more subscription headaches</h3>
           <p class="addon-q-body">“No more subscription headaches! One purchase, and I get location updates straight to my phone!”</p>
         </div>
@@ -2330,7 +2382,7 @@
       </div>
       <div class="addon-q-card">
         <div>
-          <div class="addon-q-stars">★★★★★</div>
+          <div class="addon-q-stars" aria-label="5 out of 5 stars"><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i></div>
           <h3 class="addon-q-title">Peace of mind for the whole family</h3>
           <p class="addon-q-body">“Peace of mind for our whole family—uses the Find My network to track both our car and our dog.”</p>
         </div>
@@ -2341,7 +2393,7 @@
       </div>
       <div class="addon-q-card">
         <div>
-          <div class="addon-q-stars">★★★★★</div>
+          <div class="addon-q-stars" aria-label="5 out of 5 stars"><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i></div>
           <h3 class="addon-q-title">Saved my car from being towed</h3>
           <p class="addon-q-body">“Compact but powerful—this has saved me more than once when my car was close to being towed.”</p>
         </div>
@@ -2352,7 +2404,7 @@
       </div>
       <div class="addon-q-card">
         <div>
-          <div class="addon-q-stars">★★★★★</div>
+          <div class="addon-q-stars" aria-label="5 out of 5 stars"><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i></div>
           <h3 class="addon-q-title">Battery lasts forever</h3>
           <p class="addon-q-body">“Keeps tabs on my work van and my daughter’s car—one tracker, twice the protection.”</p>
         </div>
@@ -2363,7 +2415,7 @@
       </div>
       <div class="addon-q-card">
         <div>
-          <div class="addon-q-stars">★★★★★</div>
+          <div class="addon-q-stars" aria-label="5 out of 5 stars"><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i></div>
           <h3 class="addon-q-title">Hidden cleanly under the seat</h3>
           <p class="addon-q-body">“Snapped onto the steel frame in 5 seconds and shows up live inside Find My with zero subscription.”</p>
         </div>
@@ -2394,7 +2446,11 @@
       <button type="button" class="addon-rev-qnav is-next" onclick="document.getElementById('rev-q-track').scrollBy({left:280,behavior:'smooth'})" aria-label="Next review">›</button>
     </div>
     <div class="addon-rev-summary">
-      <div class="addon-rev-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="addon-rev-ctrl">
+        <button type="button" class="addon-rev-mnav" onclick="var t=document.getElementById('rev-q-track');if(t)t.scrollBy({left:-260,behavior:'smooth'})" aria-label="Previous reviews">←</button>
+        <div class="addon-rev-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <button type="button" class="addon-rev-mnav" onclick="var t=document.getElementById('rev-q-track');if(t)t.scrollBy({left:260,behavior:'smooth'})" aria-label="Next reviews">→</button>
+      </div>
       <p class="addon-rev-rate">Rated <strong>4.7 / 5</strong> based on <strong>8,963+</strong> verified reviews.</p>
     </div>
 
@@ -2416,7 +2472,7 @@
             <div class="addon-wall-body">
               <div class="addon-wall-stars">★★★★★</div>
               <p class="addon-wall-text">“This tiny tracker saved my ride! Got a ping before it was halfway down the block. Zero monthly fees and setup took under a minute — just genius.”</p>
-              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Marcus D.</span><span style="width:13px;height:13px;border-radius:50%;background:#C865FA;color:#fff;font-size:8px;display:inline-grid;place-items:center;">✓</span><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
+              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Marcus D.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
               <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
             </div>
           </div>
@@ -2430,7 +2486,7 @@
             <div class="addon-wall-body">
               <div class="addon-wall-stars">★★★★★</div>
               <p class="addon-wall-text">“Total peace of mind! Installed this in seconds and got an alert the moment my car moved. No wires, no fees. Easily the smartest upgrade I’ve made.”</p>
-              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Hannah M.</span><span style="width:13px;height:13px;border-radius:50%;background:#C865FA;color:#fff;font-size:8px;display:inline-grid;place-items:center;">✓</span><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
+              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Hannah M.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
               <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
             </div>
           </div>
@@ -2444,7 +2500,7 @@
             <div class="addon-wall-body">
               <div class="addon-wall-stars">★★★★★</div>
               <p class="addon-wall-text">“Easy to set up, real-time tracking is very accurate, and it stays hidden without any subscription needed!”</p>
-              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Jordan M.</span><span style="width:13px;height:13px;border-radius:50%;background:#C865FA;color:#fff;font-size:8px;display:inline-grid;place-items:center;">✓</span><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
+              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Jordan M.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
               <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
             </div>
           </div>
@@ -2458,7 +2514,7 @@
             <div class="addon-wall-body">
               <div class="addon-wall-stars">★★★★★</div>
               <p class="addon-wall-text">“This works great. It’s tiny, and even after a downpour it stayed waterproof—love it!”</p>
-              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Alex P.</span><span style="width:13px;height:13px;border-radius:50%;background:#C865FA;color:#fff;font-size:8px;display:inline-grid;place-items:center;">✓</span><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
+              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Alex P.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
               <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
             </div>
           </div>
@@ -2472,7 +2528,7 @@
             <div class="addon-wall-body">
               <div class="addon-wall-stars">★★★★★</div>
               <p class="addon-wall-text">“Extremely small and easy to hide; it combines tracking, security, and an emergency alarm all in one.”</p>
-              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Taylor L.</span><span style="width:13px;height:13px;border-radius:50%;background:#C865FA;color:#fff;font-size:8px;display:inline-grid;place-items:center;">✓</span><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
+              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Taylor L.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
               <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
             </div>
           </div>
@@ -2486,7 +2542,7 @@
             <div class="addon-wall-body">
               <div class="addon-wall-stars">★★★★★</div>
               <p class="addon-wall-text">“Accurate, easy to use, and doesn’t drain my car’s battery—just stick it on and connect, that&#x27;s it!”</p>
-              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Morgan B.</span><span style="width:13px;height:13px;border-radius:50%;background:#C865FA;color:#fff;font-size:8px;display:inline-grid;place-items:center;">✓</span><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
+              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Morgan B.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
               <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
             </div>
           </div>
@@ -2500,7 +2556,7 @@
             <div class="addon-wall-body">
               <div class="addon-wall-stars">★★★★★</div>
               <p class="addon-wall-text">“Surprisingly accurate and waterproof—battery life is fantastic, I’ve had zero issues.”</p>
-              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Riley K.</span><span style="width:13px;height:13px;border-radius:50%;background:#C865FA;color:#fff;font-size:8px;display:inline-grid;place-items:center;">✓</span><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
+              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Riley K.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
               <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
             </div>
           </div>
@@ -2514,7 +2570,7 @@
             <div class="addon-wall-body">
               <div class="addon-wall-stars">★★★★★</div>
               <p class="addon-wall-text">“Incredibly easy install—literally snapped under my car in seconds, then it just works.”</p>
-              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Alexander Hayes</span><span style="width:13px;height:13px;border-radius:50%;background:#C865FA;color:#fff;font-size:8px;display:inline-grid;place-items:center;">✓</span><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
+              <div class="addon-wall-author" style="display:flex;align-items:center;gap:5px;font-size:12px;"><span>Alexander Hayes</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;">2 weeks ago</span></div>
               <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
             </div>
           </div>
@@ -2568,9 +2624,10 @@
   #shopify-section-addon_ti_faq .addon-faq-ans { padding: 0 0 18px; color: #D1D5DB; font-size: 14.5px; line-height: 1.65; }
 
   @media screen and (max-width: 749px) {
-    #shopify-section-addon_ti_faq .addon-faq-box { padding: 6px 16px; border-radius: 16px; }
-    #shopify-section-addon_ti_faq .addon-faq-item summary { font-size: 14.5px; padding: 15px 0; }
-    #shopify-section-addon_ti_faq .addon-faq-ans { font-size: 13.5px; }
+    #shopify-section-addon_ti_faq .addon-faq-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.03em; }
+    #shopify-section-addon_ti_faq .addon-faq-box { padding: 6px 18px; border-radius: 18px; }
+    #shopify-section-addon_ti_faq .addon-faq-item summary { font-size: 15px; padding: 16px 0; }
+    #shopify-section-addon_ti_faq .addon-faq-ans { font-size: 14px; }
   }
 </style>
 
@@ -2766,10 +2823,10 @@
   }
 
   #shopify-section-addon_ti_guarantee .addon-guar-title span { color: var(--ti-accent); }
-  #shopify-section-addon_ti_guarantee .addon-guar-sub { color: #D1D5DB; font-size: 15.5px; max-width: 560px; margin: 0 auto 22px; }
-  #shopify-section-addon_ti_guarantee .addon-guar-price { display: inline-flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
-  #shopify-section-addon_ti_guarantee .addon-guar-now { font-size: 30px; font-weight: 800; color: #FFFFFF; }
-  #shopify-section-addon_ti_guarantee .addon-guar-was { font-size: 18px; color: #7D8592; text-decoration: line-through; }
+  #shopify-section-addon_ti_guarantee .addon-guar-sub { color: #D1D5DB; font-size: 16px; line-height: 1.55; max-width: 480px; margin: 0 auto 26px; }
+  #shopify-section-addon_ti_guarantee .addon-guar-price { display: inline-flex; align-items: baseline; gap: 8px; margin-bottom: 24px; }
+  #shopify-section-addon_ti_guarantee .addon-guar-now { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF; }
+  #shopify-section-addon_ti_guarantee .addon-guar-was { font-size: 16px; font-weight: 500; color: #7D8592; text-decoration: line-through; }
   #shopify-section-addon_ti_guarantee .addon-guar-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     background: var(--ti-accent); color: #141414; font-size: 16px; font-weight: 700;
@@ -2778,15 +2835,18 @@
   }
   #shopify-section-addon_ti_guarantee .addon-guar-cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
   #shopify-section-addon_ti_guarantee .addon-guar-perks {
-    display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 34px;
-    margin-top: 38px; font-size: 13.5px; color: #D1D5DB; font-weight: 500;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 34px;
+    margin-top: 36px; font-size: 15.5px; color: #D1D5DB; font-weight: 500;
   }
   #shopify-section-addon_ti_guarantee .addon-guar-perks span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 
   @media screen and (max-width: 749px) {
-    #shopify-section-addon_ti_guarantee .addon-guar-card { padding: 34px 18px; border-radius: 18px; }
-    #shopify-section-addon_ti_guarantee .addon-guar-cta { width: 100%; padding: 14px 20px; font-size: 14.5px; }
-    #shopify-section-addon_ti_guarantee .addon-guar-perks { flex-wrap: wrap; gap: 10px 16px; font-size: 12.5px; }
+    #shopify-section-addon_ti_guarantee .addon-guar-card { padding: 20px 10px; }
+    #shopify-section-addon_ti_guarantee .addon-guar-title { font-size: 40px; line-height: 0.98; letter-spacing: -0.045em; }
+    #shopify-section-addon_ti_guarantee .addon-guar-sub { font-size: 16px; line-height: 1.55; }
+    #shopify-section-addon_ti_guarantee .addon-guar-cta { padding: 17px 30px; font-size: 16px; font-weight: 700; border-radius: 99px; }
+    #shopify-section-addon_ti_guarantee .addon-guar-perks { flex-direction: column; align-items: center; gap: 11px; font-size: 15.5px; margin-top: 32px; }
+    #shopify-section-addon_ti_guarantee .addon-guar-perks svg { width: 17px; height: 17px; }
   }
 </style>
 
@@ -2845,6 +2905,7 @@
   #shopify-section-addon_ti_related .addon-rel-dots button { width: 7px; height: 7px; padding: 0; border-radius: 50%; border: none; background: rgba(255,255,255,0.25); cursor: pointer; }
   #shopify-section-addon_ti_related .addon-rel-dots button.is-active { background: #C865FA; transform: scale(1.25); }
   @media screen and (max-width: 749px) {
+    #shopify-section-addon_ti_related .addon-rel-title { font-size: 29px; margin-bottom: 24px; }
     #shopify-section-addon_ti_related .addon-rel-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     #shopify-section-addon_ti_related .addon-rel-grid::-webkit-scrollbar { display: none; }
     #shopify-section-addon_ti_related .addon-rel-card { scroll-snap-align: start; }
