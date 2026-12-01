@@ -24,6 +24,10 @@
     .hv-dot, .hq-dot { transition: all 0.25s cubic-bezier(0.22,1,0.36,1) !important; border-radius: 50% !important; }
     .hv-dot.is-active { width: 10px !important; height: 10px !important; border-radius: 50% !important; background: #FFFFFF !important; }
     .hq-dot.is-active { width: 10px !important; height: 10px !important; border-radius: 50% !important; background: #C865FA !important; }
+    .hero-thumb { cursor: pointer; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 2px solid rgba(255,255,255,0.14); opacity: 0.78; transition: border-color 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease, transform 0.2s ease; }
+    .hero-thumb:hover { opacity: 1; border-color: rgba(200,101,250,0.55); }
+    .hero-thumb.is-active { opacity: 1; border-color: #C865FA; box-shadow: 0 0 0 2px rgba(200,101,250,0.30); }
+    #hero-main-img { transition: opacity 0.18s ease; }
     .hero-jump-grid .jump-m { display: none; }
     @media (max-width: 749px) {
       #main h1 { font-size: 28px !important; line-height: 1.05 !important; letter-spacing: -0.035em !important; }
@@ -105,11 +109,24 @@
           <img id="hero-main-img" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-real-time-location-tracking-app-5.png?v=1795594914" alt="Add-On AnyTrack Pro" style="width:100%;display:block;aspect-ratio:1/1;object-fit:cover;">
         </div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;">
-          <img onclick="document.getElementById('hero-main-img').src=this.src" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-real-time-location-tracking-app-5.png?v=1795594914" style="cursor:pointer;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:2px solid #C865FA;">
-          <img onclick="document.getElementById('hero-main-img').src=this.src" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-12-month-battery-magnetic-gps-2.png?v=1795594753" style="cursor:pointer;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.12);">
-          <img onclick="document.getElementById('hero-main-img').src=this.src" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-global-satellite-gps-coverage-6.png?v=1795594934" style="cursor:pointer;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.12);">
-          <img onclick="document.getElementById('hero-main-img').src=this.src" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-tiny-waterproof-anti-theft-gps-8.png?v=1795594952" style="cursor:pointer;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.12);">
+          <img class="hero-thumb is-active" onclick="selectHeroThumb(this)" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-real-time-location-tracking-app-5.png?v=1795594914" alt="AnyTrack Pro gallery 1">
+          <img class="hero-thumb" onclick="selectHeroThumb(this)" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-12-month-battery-magnetic-gps-2.png?v=1795594753" alt="AnyTrack Pro gallery 2">
+          <img class="hero-thumb" onclick="selectHeroThumb(this)" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-global-satellite-gps-coverage-6.png?v=1795594934" alt="AnyTrack Pro gallery 3">
+          <img class="hero-thumb" onclick="selectHeroThumb(this)" src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-tiny-waterproof-anti-theft-gps-8.png?v=1795594952" alt="AnyTrack Pro gallery 4">
         </div>
+        <script>
+        function selectHeroThumb(el){
+          var mainImg = document.getElementById('hero-main-img');
+          if(mainImg && mainImg.src !== el.src){
+            mainImg.style.opacity = '0.45';
+            mainImg.src = el.src;
+            requestAnimationFrame(function(){ mainImg.style.opacity = '1'; });
+          }
+          document.querySelectorAll('.hero-thumb').forEach(function(t){
+            t.classList.toggle('is-active', t === el);
+          });
+        }
+        </script>
       </div>
       <div style="min-width:0;display:flex;flex-direction:column;gap:13px;">
         <div><span style="display:inline-flex;align-items:center;gap:6px;background:#BC1313;color:#FFFFFF;padding:4px 12px 4px 7px;border-radius:6px;font-size:13.5px;font-weight:700;line-height:1.1;"><img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/radio.png?v=1731741871" alt="" style="width:18px;height:18px;display:block;animation:blink 1.2s infinite;"><span>Low Stock</span></span></div>
@@ -2300,8 +2317,9 @@
   #shopify-section-addon_ti_reviews .addon-rev-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 16px; }
   #shopify-section-addon_ti_reviews .addon-rev-mnav { display: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: #141414; color: #FFFFFF; font-size: 16px; place-items: center; cursor: pointer; flex-shrink: 0; }
   #shopify-section-addon_ti_reviews .addon-rev-dots { display: flex; align-items: center; justify-content: center; gap: 6px; }
-  #shopify-section-addon_ti_reviews .addon-rev-dots span { width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.25); transition: all 0.28s ease; }
-  #shopify-section-addon_ti_reviews .addon-rev-dots span.is-on { width: 22px; background: #C865FA; }
+  #shopify-section-addon_ti_reviews .addon-rev-dots .addon-rev-dot { width: 7px; height: 7px; padding: 0; border: none; border-radius: 99px; background: rgba(255,255,255,0.25); cursor: pointer; position: relative; transition: all 0.28s ease; }
+  #shopify-section-addon_ti_reviews .addon-rev-dots .addon-rev-dot::before { content: ""; position: absolute; inset: -6px -4px; }
+  #shopify-section-addon_ti_reviews .addon-rev-dots .addon-rev-dot.is-on { width: 22px; background: #C865FA; }
   #shopify-section-addon_ti_reviews .addon-rev-rate { font-size: 14px; line-height: 1.45; max-width: 310px; color: #E5E7EB; margin: 0 auto; }
 
   #shopify-section-addon_ti_reviews .addon-wall-grid {
@@ -2367,7 +2385,7 @@
     </div>
 
     <div class="addon-rev-qwrap">
-      <button type="button" class="addon-rev-qnav is-prev" onclick="document.getElementById('rev-q-track').scrollBy({left:-280,behavior:'smooth'})" aria-label="Previous review">‹</button>
+      <button type="button" class="addon-rev-qnav is-prev" data-rev-prev aria-label="Previous review">‹</button>
       <div class="addon-rev-quotes" id="rev-q-track">
       <div class="addon-q-card">
         <div>
@@ -2424,35 +2442,118 @@
           <span>5 days ago</span>
         </div>
       </div>
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
+      <div class="addon-q-card">
+        <div>
+          <div class="addon-q-stars" aria-label="5 out of 5 stars"><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i></div>
+          <h3 class="addon-q-title">Works on Android seamlessly</h3>
+          <p class="addon-q-body">“Paired with my Pixel in seconds using Find Hub. Magnet stayed locked under my truck bed through rain.”</p>
+        </div>
+        <div class="addon-q-meta">
+          <span>Marcus D.,</span>
+          <span>2 weeks ago</span>
+        </div>
       </div>
-      <button type="button" class="addon-rev-qnav is-next" onclick="document.getElementById('rev-q-track').scrollBy({left:280,behavior:'smooth'})" aria-label="Next review">›</button>
+      <div class="addon-q-card">
+        <div>
+          <div class="addon-q-stars" aria-label="5 out of 5 stars"><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i></div>
+          <h3 class="addon-q-title">Best travel peace of mind</h3>
+          <p class="addon-q-body">“Put one inside my camera case and one under my motorcycle—tracked every flight transfer effortlessly.”</p>
+        </div>
+        <div class="addon-q-meta">
+          <span>Jordan M.,</span>
+          <span>1 week ago</span>
+        </div>
+      </div>
+      <div class="addon-q-card">
+        <div>
+          <div class="addon-q-stars" aria-label="5 out of 5 stars"><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i><i style="width:20px;height:20px;display:inline-grid;place-items:center;background:#F59E0B;border-radius:2px;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></i></div>
+          <h3 class="addon-q-title">Silent & impossible to spot</h3>
+          <p class="addon-q-body">“Zero random beeps like standard tags. Tiny matte black finish blends right into the undercarriage.”</p>
+        </div>
+        <div class="addon-q-meta">
+          <span>Riley K.,</span>
+          <span>4 days ago</span>
+        </div>
+      </div>
+      </div>
+      <button type="button" class="addon-rev-qnav is-next" data-rev-next aria-label="Next review">›</button>
     </div>
     <div class="addon-rev-summary">
       <div class="addon-rev-ctrl">
-        <button type="button" class="addon-rev-mnav" onclick="var t=document.getElementById('rev-q-track');if(t)t.scrollBy({left:-260,behavior:'smooth'})" aria-label="Previous reviews">←</button>
-        <div class="addon-rev-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <button type="button" class="addon-rev-mnav" onclick="var t=document.getElementById('rev-q-track');if(t)t.scrollBy({left:260,behavior:'smooth'})" aria-label="Next reviews">→</button>
+        <button type="button" class="addon-rev-mnav" data-rev-prev aria-label="Previous reviews">←</button>
+        <div class="addon-rev-dots" role="tablist" aria-label="Review slides"></div>
+        <button type="button" class="addon-rev-mnav" data-rev-next aria-label="Next reviews">→</button>
       </div>
       <p class="addon-rev-rate">Rated <strong>4.7 / 5</strong> based on <strong>8,963+</strong> verified reviews.</p>
     </div>
+    <script>
+    (function(){
+      var sec = document.getElementById('shopify-section-addon_ti_reviews');
+      if(!sec) return;
+      var track = sec.querySelector('.addon-rev-quotes');
+      var dotsWrap = sec.querySelector('.addon-rev-dots');
+      if(!track || !dotsWrap) return;
+      var cards = Array.prototype.slice.call(track.querySelectorAll('.addon-q-card'));
+      if(!cards.length) return;
+      var cur = 0, lockUntil = 0, rafId = 0;
+
+      dotsWrap.innerHTML = '';
+      var dots = cards.map(function(_, i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'addon-rev-dot' + (i === 0 ? ' is-on' : '');
+        b.setAttribute('aria-label', 'Go to review ' + (i + 1));
+        b.addEventListener('click', function(){ goTo(i); });
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      function setDot(idx){
+        cur = Math.max(0, Math.min(cards.length - 1, idx));
+        dots.forEach(function(d, i){ d.classList.toggle('is-on', i === cur); });
+      }
+
+      function targetLeft(idx){
+        var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if(maxScroll <= 1 || cards.length <= 1) return 0;
+        if(window.innerWidth <= 749){
+          return Math.min(maxScroll, Math.max(0, cards[idx].offsetLeft - cards[0].offsetLeft));
+        }
+        return Math.round((idx / (cards.length - 1)) * maxScroll);
+      }
+
+      function goTo(idx){
+        var next = (idx + cards.length) % cards.length;
+        lockUntil = Date.now() + 550;
+        setDot(next);
+        track.scrollTo({ left: targetLeft(next), behavior: 'smooth' });
+      }
+
+      sec.querySelectorAll('[data-rev-prev]').forEach(function(btn){
+        btn.addEventListener('click', function(){ goTo(cur - 1); });
+      });
+      sec.querySelectorAll('[data-rev-next]').forEach(function(btn){
+        btn.addEventListener('click', function(){ goTo(cur + 1); });
+      });
+
+      track.addEventListener('scroll', function(){
+        if(Date.now() < lockUntil) return;
+        if(rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(function(){
+          var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+          if(maxScroll <= 1){ setDot(0); return; }
+          var sl = track.scrollLeft;
+          if(sl >= maxScroll - 8){ setDot(cards.length - 1); return; }
+          var best = 0, bestDist = Infinity;
+          for(var i = 0; i < cards.length; i++){
+            var dist = Math.abs(targetLeft(i) - sl);
+            if(dist < bestDist){ bestDist = dist; best = i; }
+          }
+          setDot(best);
+        });
+      }, { passive: true });
+    })();
+    </script>
 
     <div class="addon-wall-grid">
       
@@ -2614,13 +2715,12 @@
   }
   #shopify-section-addon_ti_faq .addon-faq-item summary::-webkit-details-marker { display: none; }
   #shopify-section-addon_ti_faq .addon-faq-plus {
-    flex: 0 0 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18);
-    background: #1B1E26; display: grid; place-items: center; color: #FFFFFF; font-weight: 700; line-height: 1; transition: all 0.18s ease;
+    flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #1B1E26; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; padding: 0; transition: all 0.18s ease;
   }
-  #shopify-section-addon_ti_faq .addon-faq-plus .ico-minus { display: none; }
+  #shopify-section-addon_ti_faq .addon-faq-plus svg { display: block; transition: transform 0.2s ease, opacity 0.2s ease; }
   #shopify-section-addon_ti_faq .addon-faq-item[open] .addon-faq-plus { background: var(--ti-accent); border-color: var(--ti-accent); color: #111111; }
-  #shopify-section-addon_ti_faq .addon-faq-item[open] .addon-faq-plus .ico-plus { display: none; }
-  #shopify-section-addon_ti_faq .addon-faq-item[open] .addon-faq-plus .ico-minus { display: inline; }
+  #shopify-section-addon_ti_faq .addon-faq-item[open] .addon-faq-plus .faq-v { opacity: 0; }
   #shopify-section-addon_ti_faq .addon-faq-ans { padding: 0 0 18px; color: #D1D5DB; font-size: 14.5px; line-height: 1.65; }
 
   @media screen and (max-width: 749px) {
@@ -2653,7 +2753,7 @@
         <details class="addon-faq-item" data-faq-item="pricing" >
           <summary>
             <span>Does this require a subscription or monthly fee?</span>
-            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
+            <span class="addon-faq-plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="6" x2="10" y2="6"/><line class="faq-v" x1="6" y1="2" x2="6" y2="10"/></svg></span>
           </summary>
           <div class="addon-faq-ans"><p>Nope! AnyTrack Pro is a <strong>one-time purchase</strong>. You get real-time tracking and instant alerts without any hidden charges or recurring fees.</p></div>
         </details>
@@ -2661,7 +2761,7 @@
         <details class="addon-faq-item" data-faq-item="setup"  >
           <summary>
             <span>How easy is it to install?</span>
-            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
+            <span class="addon-faq-plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="6" x2="10" y2="6"/><line class="faq-v" x1="6" y1="2" x2="6" y2="10"/></svg></span>
           </summary>
           <div class="addon-faq-ans"><p>Super easy. Just mount it securely on your vehicle—no tools, no tech skills, no wires. You’re live in seconds.</p></div>
         </details>
@@ -2669,7 +2769,7 @@
         <details class="addon-faq-item" data-faq-item="setup"  >
           <summary>
             <span>What kind of alerts will I get?</span>
-            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
+            <span class="addon-faq-plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="6" x2="10" y2="6"/><line class="faq-v" x1="6" y1="2" x2="6" y2="10"/></svg></span>
           </summary>
           <div class="addon-faq-ans"><p>You’ll receive <strong>instant location updates</strong> straight to your phone if your vehicle moves, leaves a set area, or is tampered with.</p></div>
         </details>
@@ -2677,7 +2777,7 @@
         <details class="addon-faq-item" data-faq-item="battery"  >
           <summary>
             <span>How long does the battery last?</span>
-            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
+            <span class="addon-faq-plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="6" x2="10" y2="6"/><line class="faq-v" x1="6" y1="2" x2="6" y2="10"/></svg></span>
           </summary>
           <div class="addon-faq-ans"><p>The tracker is <strong>low-power optimized</strong>, running for <strong>12+ months</strong> on a single replaceable battery—and notifies you before running low.</p></div>
         </details>
@@ -2685,7 +2785,7 @@
         <details class="addon-faq-item" data-faq-item="compatibility"  >
           <summary>
             <span>Can I use this tracker internationally?</span>
-            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
+            <span class="addon-faq-plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="6" x2="10" y2="6"/><line class="faq-v" x1="6" y1="2" x2="6" y2="10"/></svg></span>
           </summary>
           <div class="addon-faq-ans"><p>Yes—<strong>AnyTrack Pro works globally</strong>. Whether you're traveling cross-country or across borders, you'll get real-time location updates.</p></div>
         </details>
@@ -2693,7 +2793,7 @@
         <details class="addon-faq-item" data-faq-item="setup"  >
           <summary>
             <span>How is this different from standard tags?</span>
-            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
+            <span class="addon-faq-plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="6" x2="10" y2="6"/><line class="faq-v" x1="6" y1="2" x2="6" y2="10"/></svg></span>
           </summary>
           <div class="addon-faq-ans"><p>Unlike standard Tags, which notify nearby phones of their presence (even to potential thieves), <strong>AnyTrack Pro stays silent and undetectable</strong>—giving you a real chance to recover your vehicle if it’s ever taken.</p></div>
         </details>
@@ -2701,7 +2801,7 @@
         <details class="addon-faq-item" data-faq-item="pricing"  >
           <summary>
             <span>Where are we and what is the cost of shipping?</span>
-            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
+            <span class="addon-faq-plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="6" x2="10" y2="6"/><line class="faq-v" x1="6" y1="2" x2="6" y2="10"/></svg></span>
           </summary>
           <div class="addon-faq-ans"><p>Our headquarter is in New York, USA, with worldwide offices and warehouses. Depending on your exact location and preferred shipping option, the cost will be provided in the checkout page.</p></div>
         </details>
@@ -2709,7 +2809,7 @@
         <details class="addon-faq-item" data-faq-item="pricing"  >
           <summary>
             <span>How many days will it take to receive my order?</span>
-            <span class="addon-faq-plus" aria-hidden="true"><span class="ico-plus">+</span><span class="ico-minus">−</span></span>
+            <span class="addon-faq-plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="6" x2="10" y2="6"/><line class="faq-v" x1="6" y1="2" x2="6" y2="10"/></svg></span>
           </summary>
           <div class="addon-faq-ans"><p>All orders are processed within 24 hours and dispatched within 1-2 business days, delivering in 5-9 business days depending on your location. We also offer a 30-day return guarantee via support@add-ondesign.com.</p></div>
         </details>
