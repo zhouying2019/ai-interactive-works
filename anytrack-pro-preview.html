@@ -64,6 +64,7 @@
 
     .hero-jump-grid .jump-m { display: none; }
     @media (max-width: 749px) {
+      .hero-cd-bar { font-size: 15px !important; padding: 10px 14px !important; }
       #main h1 { font-size: 28px !important; line-height: 1.05 !important; letter-spacing: -0.035em !important; }
       .hero-lead-txt { font-size: 15px !important; line-height: 1.68 !important; letter-spacing: 0.04em !important; margin: 2px 0 4px !important; }
       .hero-chks-wrap { gap: 11px !important; margin: 4px 0 !important; }
@@ -194,7 +195,7 @@
           <span style="color:#9CA3AF;font-size:13px;font-weight:500;">Discount auto-applied</span>
         </div>
         <div style="display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:800;letter-spacing:0.04em;color:#FFFFFF;text-transform:uppercase;margin:2px 0 2px;"><span style="flex:1;height:1.5px;background:rgba(255,255,255,0.32);"></span><span>BLACK FRIDAY SALE!</span><span style="flex:1;height:1.5px;background:rgba(255,255,255,0.32);"></span></div>
-        <div style="background:#181A20;border:1px solid rgba(200,101,250,0.45);border-radius:10px;padding:8px 14px;text-align:center;font-size:13px;font-style:italic;font-weight:700;color:#F3F4F6;">
+        <div class="hero-cd-bar" style="background:#181A20;border:1px solid rgba(200,101,250,0.45);border-radius:10px;padding:9px 14px;text-align:center;font-size:13.5px;font-style:italic;font-weight:700;color:#F3F4F6;">
           Black Friday Sale Ends in <strong id="ti-live-cd" style="color:#FFFFFF;font-style:normal;">01:48:05</strong>
         </div>
         <style>
@@ -259,7 +260,51 @@
             </div>
           </div>
         </div>
-        <button id="hero-atc-btn" style="cursor:pointer;width:100%;min-height:60px;background:#FFA301;color:#111111;border:none;border-radius:18px;padding:15px 18px;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:0.02em;text-transform:uppercase;">ADD TO CART</button>
+        <style>
+          #hero-atc-btn {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            width: 100%;
+            min-height: 50px;
+            background: #FFA301;
+            color: #111111;
+            border: none;
+            border-radius: 16px;
+            padding: 12px 18px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px -6px rgba(255, 163, 1, 0.36);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+          }
+          #hero-atc-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.40) 50%, transparent 80%);
+            animation: heroAtcShine 3.8s ease-in-out infinite;
+            pointer-events: none;
+          }
+          @keyframes heroAtcShine {
+            0%, 60% { left: -120%; }
+            85%, 100% { left: 140%; }
+          }
+          #hero-atc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -8px rgba(255, 163, 1, 0.50);
+            filter: brightness(1.04);
+          }
+          #hero-atc-btn:active {
+            transform: translateY(0) scale(0.985);
+          }
+        </style>
+        <button id="hero-atc-btn">ADD TO CART</button>
         <div class="addon-dispatch-pill" id="addon-dispatch-pill" aria-live="polite">
           <span class="adp-left">
             <span class="adp-dot" aria-hidden="true"></span>
@@ -386,7 +431,6 @@
         })();
         </script>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
-          <div style="text-align:center;font-size:11.5px;color:#9CA3AF;font-weight:500;">More payment options</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <div style="display:flex;align-items:center;justify-content:center;gap:9px;background:#14161C;border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:9px 10px;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
@@ -402,7 +446,8 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
           <span><strong style="color:#34D399;font-weight:800;">Less than 1%</strong> of customers use our Money-Back Guarantee</span>
         </div>
-        <div class="addon-pay-row addon-pay-row--hero" role="list" aria-label="Accepted payment methods" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:4px auto;">
+        <div style="text-align:center;font-size:12px;color:#9CA3AF;font-weight:500;margin-top:4px;">More payment options</div>
+        <div class="addon-pay-row addon-pay-row--hero" role="list" aria-label="Accepted payment methods" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:2px auto 4px;">
           <svg class="icon icon--full-color" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" fill="none" aria-label="Mastercard"><rect x=".5" y=".5" width="37" height="23" rx="2.5" stroke="#000" stroke-opacity=".07" fill="none"></rect><path d="M35 0H3C1.3 0 0 1.3 0 3V21C0 22.7 1.4 24 3 24H35C36.7 24 38 22.7 38 21V3C38 1.3 36.6 0 35 0Z" fill="#1C1C1C"></path><path d="M35 1C36.1 1 37 1.9 37 3V21C37 22.1 36.1 23 35 23H3C1.9 23 1 22.1 1 21V3C1 1.9 1.9 1 3 1H35Z" fill="#232323"></path><path d="M14.6364 19.2727C18.8538 19.2727 22.2727 15.8538 22.2727 11.6364C22.2727 7.41892 18.8538 4 14.6364 4C10.4189 4 7 7.41892 7 11.6364C7 15.8538 10.4189 19.2727 14.6364 19.2727Z" fill="#EB001B"></path><path d="M23.3637 19.2727C27.5811 19.2727 31 15.8538 31 11.6364C31 7.41892 27.5811 4 23.3637 4C19.1462 4 15.7273 7.41892 15.7273 11.6364C15.7273 15.8538 19.1462 19.2727 23.3637 19.2727Z" fill="#F79E1B"></path><path d="M22.2727 11.6362C22.2727 9.01797 20.9637 6.72706 19 5.41797C17.0364 6.83615 15.7273 9.12706 15.7273 11.6362C15.7273 14.1452 17.0364 16.5452 19 17.8543C20.9637 16.5452 22.2727 14.2543 22.2727 11.6362Z" fill="#FF5F00"></path></svg>
           <svg class="icon icon--full-color" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" fill="none" aria-label="Visa"><rect x=".5" y=".5" width="37" height="23" rx="2.5" stroke="#000" stroke-opacity=".07" fill="none"></rect><path d="M35 0H3C1.3 0 0 1.3 0 3V21C0 22.7 1.4 24 3 24H35C36.7 24 38 22.7 38 21V3C38 1.3 36.6 0 35 0Z" fill="#142FBD"></path><path d="M35 1C36.1 1 37 1.9 37 3V21C37 22.1 36.1 23 35 23H3C1.9 23 1 22.1 1 21V3C1 1.9 1.9 1 3 1H35Z" fill="#1532CB"></path><path d="M29.5944 10.2167H29.2778C28.8556 11.2722 28.5389 11.8 28.2222 13.3833H30.2278C29.9111 11.8 29.9111 11.0611 29.5944 10.2167V10.2167ZM32.6556 16.4444H30.8611C30.7556 16.4444 30.7556 16.4444 30.65 16.3389L30.4389 15.3889L30.3333 15.1778H27.8C27.6944 15.1778 27.5889 15.1778 27.5889 15.3889L27.2722 16.3389C27.2722 16.4444 27.1667 16.4444 27.1667 16.4444H24.95L25.1611 15.9167L28.2222 8.73889C28.2222 8.21111 28.5389 8 29.0667 8H30.65C30.7556 8 30.8611 8 30.8611 8.21111L32.3389 15.0722C32.4444 15.4944 32.55 15.8111 32.55 16.2333C32.6556 16.3389 32.6556 16.3389 32.6556 16.4444V16.4444ZM18.5111 16.1278L18.9333 14.2278C19.0389 14.2278 19.1444 14.3333 19.1444 14.3333C19.8833 14.65 20.6222 14.8611 21.3611 14.7556C21.5722 14.7556 21.8889 14.65 22.1 14.5444C22.6278 14.3333 22.6278 13.8056 22.2056 13.3833C21.9944 13.1722 21.6778 13.0667 21.3611 12.8556C20.9389 12.6444 20.5167 12.4333 20.2 12.1167C18.9333 11.0611 19.3556 9.58333 20.0944 8.84444C20.7278 8.42222 21.0444 8 21.8889 8C23.1556 8 24.5278 8 25.1611 8.21111H25.2667C25.1611 8.84444 25.0556 9.37222 24.8444 10.0056C24.3167 9.79444 23.7889 9.58333 23.2611 9.58333C22.9444 9.58333 22.6278 9.58333 22.3111 9.68889C22.1 9.68889 21.9944 9.79444 21.8889 9.9C21.6778 10.1111 21.6778 10.4278 21.8889 10.6389L22.4167 11.0611C22.8389 11.2722 23.2611 11.4833 23.5778 11.6944C24.1056 12.0111 24.6333 12.5389 24.7389 13.1722C24.95 14.1222 24.6333 14.9667 23.7889 15.6C23.2611 16.0222 23.05 16.2333 22.3111 16.2333C20.8333 16.2333 19.6722 16.3389 18.7222 16.0222C18.6167 16.2333 18.6167 16.2333 18.5111 16.1278V16.1278ZM14.8167 16.4444C14.9222 15.7056 14.9222 15.7056 15.0278 15.3889C15.5556 13.0667 16.0833 10.6389 16.5056 8.31667C16.6111 8.10556 16.6111 8 16.8222 8H18.7222C18.5111 9.26667 18.3 10.2167 17.9833 11.3778C17.6667 12.9611 17.35 14.5444 16.9278 16.1278C16.9278 16.3389 16.8222 16.3389 16.6111 16.3389L14.8167 16.4444ZM5 8.21111C5 8.10556 5.21111 8 5.31667 8H8.90556C9.43333 8 9.85556 8.31667 9.96111 8.84444L10.9111 13.4889C10.9111 13.5944 10.9111 13.5944 11.0167 13.7C11.0167 13.5944 11.1222 13.5944 11.1222 13.5944L13.3389 8.21111C13.2333 8.10556 13.3389 8 13.4444 8H15.6611C15.6611 8.10556 15.6611 8.10556 15.5556 8.21111L12.2833 15.9167C12.1778 16.1278 12.1778 16.2333 12.0722 16.3389C11.9667 16.4444 11.7556 16.3389 11.5444 16.3389H9.96111C9.85556 16.3389 9.75 16.3389 9.75 16.1278L8.06111 9.58333C7.85 9.37222 7.53333 9.05556 7.11111 8.95C6.47778 8.63333 5.31667 8.42222 5.10556 8.42222L5 8.21111Z" fill="white"></path></svg>
           <svg class="icon icon--full-color" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" fill="none" aria-label="American Express"><rect x=".5" y=".5" width="37" height="23" rx="2.5" stroke="#000" stroke-opacity=".07" fill="none"></rect><path d="M35 0H3C1.3 0 0 1.3 0 3V21C0 22.7 1.4 24 3 24H35C36.7 24 38 22.7 38 21V3C38 1.3 36.6 0 35 0Z" fill="#0071CE"></path><path d="M3 0.5H35C36.3348 0.5 37.5 1.58692 37.5 3V21C37.5 22.4239 36.4239 23.5 35 23.5H3C1.66524 23.5 0.5 22.4131 0.5 21V3C0.5 1.57614 1.57614 0.5 3 0.5Z" stroke="black" stroke-opacity="0.07"></path><path d="M25.8662 6.33203V3H31L31.8662 5.5332L32.7334 3H37V14.2002H36.7998L34.8672 16.2656L36.7998 18.3594H37V21.2666H33.5996L31.9336 19.3994L30.2002 21.2666H19.4668V12.666H16L20.2666 3H24.4004L25.8662 6.33203ZM20.5996 20.2656H27V18.5322H22.666V17.3994H26.8662V15.666H22.666V14.5322H27V12.7988H20.5996V20.2656ZM30.5332 16.5322L27 20.2656H29.5996L31.8662 17.8662L34.0664 20.2656H36.7324L33.1992 16.4658L36.7324 12.7988H34.1328L31.8662 15.1992L29.7324 12.7988H27L30.5332 16.5322ZM17.666 11.7324H19.9326L20.5332 10.1992H23.999L24.666 11.7324H26.999L23.666 4.19922H20.999L17.666 11.7324ZM33.5996 4.19922L31.9326 8.86621L30.1992 4.19922H27V11.666H29.0664V6.39941L31 11.666H32.7998L34.7324 6.39941V11.666H36.7324V4.13281L33.5996 4.19922ZM23.2656 8.46582H21.2656L22.2656 5.99902L23.2656 8.46582Z" fill="white"></path></svg>
@@ -1524,10 +1569,10 @@
     letter-spacing: 0.11em; color: var(--ti-accent); text-transform: uppercase; margin-bottom: 10px;
   }
   #shopify-section-addon_ti_timeline .addon-tl-title {
-    font-size: clamp(32px, 3.4vw, 44px); font-weight: 700; line-height: 1.06; color: #FFFFFF;
-    margin: 0 0 12px; letter-spacing: -0.03em;
+    font-size: clamp(26px, 2.75vw, 38px); font-weight: 700; line-height: 1.1; color: #FFFFFF;
+    margin: 0 0 12px; letter-spacing: -0.03em; white-space: nowrap;
   }
-  #shopify-section-addon_ti_timeline .addon-tl-title span { color: var(--ti-accent); display: block; }
+  #shopify-section-addon_ti_timeline .addon-tl-title span { color: var(--ti-accent); display: inline; }
   #shopify-section-addon_ti_timeline .addon-tl-sub { color: #B8BEC8; font-size: 16px; margin: 0 0 42px; line-height: 1.6; }
   #shopify-section-addon_ti_timeline .addon-tl-list {
     position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 44px;
@@ -1558,7 +1603,7 @@
   #shopify-section-addon_ti_timeline .addon-tl-copy p { font-size: 15.5px; color: #C4C9D4; margin: 0; line-height: 1.55; max-width: 440px; transition: color 0.28s ease; }
   #shopify-section-addon_ti_timeline .addon-tl-item:not(.is-on) .addon-tl-copy p { color: #6B7280; }
   @media screen and (max-width: 749px) {
-    #shopify-section-addon_ti_timeline .addon-tl-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.03em; }
+    #shopify-section-addon_ti_timeline .addon-tl-title { font-size: clamp(21px, 6vw, 27px); line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; }
     #shopify-section-addon_ti_timeline .addon-tl-sub { font-size: 15px; }
     #shopify-section-addon_ti_timeline .addon-tl-wrap { grid-template-columns: 1fr; gap: 34px; }
     #shopify-section-addon_ti_timeline .addon-tl-list { gap: 30px; margin-top: 28px; }
@@ -2320,7 +2365,7 @@
     <div class="addon-uc-track" data-uc-track="addon_ti_usecases">
         <article class="addon-uc-card" data-ti-reveal style="--ti-i:1">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_review_9.png" alt="Cars and vans" loading="lazy" />
-          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
+          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span></div>
           <div class="addon-uc-bot">
             <h4>Cars and vans</h4>
             <p>Stick it out of sight and get an alert if your vehicle moves without you.</p>
@@ -2328,7 +2373,7 @@
         </article>
         <article class="addon-uc-card" data-ti-reveal style="--ti-i:2">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/2_trackers_tgt_0f6fb43e-10bc-44e8-9726-d50bf024a56c.png" alt="Keys" loading="lazy" />
-          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
+          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span></div>
           <div class="addon-uc-bot">
             <h4>Keys</h4>
             <p>Know they got there and back okay without bulky keychains.</p>
@@ -2336,7 +2381,7 @@
         </article>
         <article class="addon-uc-card" data-ti-reveal style="--ti-i:3">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_review_6.png" alt="Motorbikes and bikes" loading="lazy" />
-          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
+          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></span></div>
           <div class="addon-uc-bot">
             <h4>Motorbikes and bikes</h4>
             <p>Tuck it under the seat, completely out of sight and waterproof.</p>
@@ -2344,7 +2389,7 @@
         </article>
         <article class="addon-uc-card" data-ti-reveal style="--ti-i:4">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/CR_3.png" alt="Tools and toolboxes" loading="lazy" />
-          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
+          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span></div>
           <div class="addon-uc-bot">
             <h4>Tools and toolboxes</h4>
             <p>Keep track of the gear your work depends on with magnetic grip.</p>
@@ -2352,7 +2397,7 @@
         </article>
         <article class="addon-uc-card" data-ti-reveal style="--ti-i:1">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/on_bag_review.png" alt="Luggage" loading="lazy" />
-          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
+          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><path d="M9 20v2"/><path d="M15 20v2"/><path d="M10 11v5"/><path d="M14 11v5"/></svg></span></div>
           <div class="addon-uc-bot">
             <h4>Luggage</h4>
             <p>Drop it in your checked bag and watch it the whole way worldwide.</p>
@@ -2360,7 +2405,7 @@
         </article>
         <article class="addon-uc-card" data-ti-reveal style="--ti-i:2">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/ugc_tracker_review.png" alt="Caravans and boats" loading="lazy" />
-          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
+          <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg></span></div>
           <div class="addon-uc-bot">
             <h4>Caravans and boats</h4>
             <p>Peace of mind when it is parked up, stored, or on its mooring.</p>
@@ -2818,7 +2863,74 @@
               <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
             </div>
           </div>
+          <div class="addon-wall-card is-extra-rev">
+            <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/ugc_tracker_review.png" alt="Jason T." loading="lazy" />
+            <div class="addon-wall-body">
+              <div class="addon-wall-stars">★★★★★</div>
+              <div style="font-size:12.5px;font-weight:700;color:#FFFFFF;margin:0 0 4px;line-height:1.3;">Smartest upgrade I’ve made</div>
+              <p class="addon-wall-text">“Total peace of mind! Installed this in seconds and got an alert the moment my car moved. No wires, no fees.”</p>
+              <div class="addon-wall-author" style="display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font-size:12px;"><span>Jason T.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;white-space:nowrap;font-size:11px;">Verified Buyer</span></div>
+              <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
+            </div>
+          </div>
+          <div class="addon-wall-card is-extra-rev">
+            <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/on_bag_review.png" alt="Jordan M." loading="lazy" />
+            <div class="addon-wall-body">
+              <div class="addon-wall-stars">★★★★★</div>
+              <div style="font-size:12.5px;font-weight:700;color:#FFFFFF;margin:0 0 4px;line-height:1.3;">Accurate &amp; hidden</div>
+              <p class="addon-wall-text">“Easy to set up, real-time tracking is very accurate, and it stays hidden without any subscription needed!”</p>
+              <div class="addon-wall-author" style="display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font-size:12px;"><span>Jordan M.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;white-space:nowrap;font-size:11px;">Verified Buyer</span></div>
+              <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
+            </div>
+          </div>
+          <div class="addon-wall-card is-extra-rev">
+            <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_review_11.png" alt="Alex P." loading="lazy" />
+            <div class="addon-wall-body">
+              <div class="addon-wall-stars">★★★★★</div>
+              <div style="font-size:12.5px;font-weight:700;color:#FFFFFF;margin:0 0 4px;line-height:1.3;">Stayed waterproof in downpour</div>
+              <p class="addon-wall-text">“This works great. It’s tiny, and even after a downpour it stayed waterproof—love it!”</p>
+              <div class="addon-wall-author" style="display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font-size:12px;"><span>Alex P.</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;white-space:nowrap;font-size:11px;">Verified Buyer</span></div>
+              <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
+            </div>
+          </div>
+          <div class="addon-wall-card is-extra-rev">
+            <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_review_10.png" alt="Alexander Hayes" loading="lazy" />
+            <div class="addon-wall-body">
+              <div class="addon-wall-stars">★★★★★</div>
+              <div style="font-size:12.5px;font-weight:700;color:#FFFFFF;margin:0 0 4px;line-height:1.3;">Incredibly easy install</div>
+              <p class="addon-wall-text">“Literally snapped under my car in seconds, then it just works with zero fees.”</p>
+              <div class="addon-wall-author" style="display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font-size:12px;"><span>Alexander Hayes</span><svg viewBox="0 0 20 20" width="14" height="14" aria-label="Verified buyer" style="display:block;flex-shrink:0;"><path fill="#3B82F6" d="M10 0l2.2 1.9 2.9-.4 1 2.7 2.7 1-.4 2.9L20 10l-1.9 2.2.4 2.9-2.7 1-1 2.7-2.9-.4L10 20l-2.2-1.9-2.9.4-1-2.7-2.7-1 .4-2.9L0 10l1.9-2.2-.4-2.9 2.7-1 1-2.7 2.9.4z"></path><path d="M8.6 13.4L5.8 10.6l1-1 1.8 1.8 4-4 1 1z" fill="#fff"></path></svg><span style="color:#9CA3AF;font-weight:400;white-space:nowrap;font-size:11px;">Verified Buyer</span></div>
+              <div style="font-size:11px;color:#6B7280;border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;margin-top:10px;">iOS &amp; Android: AnyTrack Pro® Magnetic GPS Tracker</div>
+            </div>
+          </div>
     </div>
+    <style>
+      #shopify-section-addon_ti_reviews .addon-wall-card.is-extra-rev { display: none; }
+      #shopify-section-addon_ti_reviews.is-wall-expanded .addon-wall-card.is-extra-rev { display: block; }
+      #shopify-section-addon_ti_reviews .addon-wall-more-wrap { display: flex; justify-content: center; margin-top: 22px; }
+      #shopify-section-addon_ti_reviews .addon-wall-more-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.10); color: #E5E7EB; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background .18s ease, color .18s ease; }
+      #shopify-section-addon_ti_reviews .addon-wall-more-btn:hover { background: rgba(255,255,255,0.16); color: #FFFFFF; }
+      #shopify-section-addon_ti_reviews.is-wall-expanded .addon-wall-more-btn svg { transform: rotate(180deg); }
+    </style>
+    <div class="addon-wall-more-wrap">
+      <button type="button" class="addon-wall-more-btn" id="addon-wall-more-btn" aria-expanded="false">
+        <span>View more reviews</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+    <script>
+      (function(){
+        var sec = document.getElementById('shopify-section-addon_ti_reviews');
+        var btn = document.getElementById('addon-wall-more-btn');
+        if(!sec || !btn) return;
+        btn.addEventListener('click', function(){
+          var on = sec.classList.toggle('is-wall-expanded');
+          btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+          var sp = btn.querySelector('span');
+          if(sp) sp.textContent = on ? 'Show fewer reviews' : 'View more reviews';
+        });
+      })();
+    </script>
   </div>
 </div>
 </div>
@@ -3304,33 +3416,37 @@
 #addon-ti-sticky-main {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   background: #14161C; border-top: 1px solid rgba(255,255,255,0.16);
-  box-shadow: 0 -10px 30px rgba(0,0,0,0.50); padding: 9px 14px 11px;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.50); padding: 12px 16px 13px;
   transform: translateY(115%); transition: transform 0.24s ease;
 }
 #addon-ti-sticky-main.is-visible { transform: translateY(0); }
-#addon-ti-sticky-main .ti-stk-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-#addon-ti-sticky-main .ti-stk-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-#addon-ti-sticky-main .ti-stk-thumb { width: 46px; height: 46px; border-radius: 9px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); flex-shrink: 0; background: #0B0C0F; }
+#addon-ti-sticky-main .ti-stk-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#addon-ti-sticky-main .ti-stk-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+#addon-ti-sticky-main .ti-stk-thumb { width: 52px; height: 52px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); flex-shrink: 0; background: #0B0C0F; }
 #addon-ti-sticky-main .ti-stk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 #addon-ti-sticky-main .ti-stk-meta { min-width: 0; }
-#addon-ti-sticky-main .ti-stk-title { font-size: 13px; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
-#addon-ti-sticky-main .ti-stk-rating { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #D1D5DB; margin: 2px 0; line-height: 1.2; }
+#addon-ti-sticky-main .ti-stk-title { font-size: 14px; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+#addon-ti-sticky-main .ti-stk-rating { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #D1D5DB; margin: 3px 0 2px; line-height: 1.2; }
 #addon-ti-sticky-main .ti-stk-rating span.stars { color: #FFC107; letter-spacing: 0.5px; }
-#addon-ti-sticky-main .ti-stk-price { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; line-height: 1.2; margin-top: 2px; }
+#addon-ti-sticky-main .ti-stk-price { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; line-height: 1.2; margin-top: 2px; }
 #addon-ti-sticky-main .ti-stk-price strong { color: #FFFFFF; font-weight: 800; }
-#addon-ti-sticky-main .ti-stk-price s { color: #9CA3AF; font-size: 11px; }
-#addon-ti-sticky-main .ti-stk-save { display: inline-flex; align-items: center; gap: 4px; background: #DC2626; color: #FFFFFF; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.03em; }
+#addon-ti-sticky-main .ti-stk-price s { color: #9CA3AF; font-size: 12px; }
+#addon-ti-sticky-main .ti-stk-save { display: inline-flex; align-items: center; gap: 4px; background: #DC2626; color: #FFFFFF; font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.03em; }
 #addon-ti-sticky-main .ti-stk-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-#addon-ti-sticky-main .ti-stk-select { background: #1E222B; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.20); border-radius: 10px; padding: 0 12px; height: 42px; font-size: 12.5px; font-weight: 600; min-width: 112px; max-width: 170px; cursor: pointer; }
-#addon-ti-sticky-main .ti-stk-cta { flex-shrink: 0; background: #FFA301; color: #111111; border: none; border-radius: 10px; height: 42px; padding: 0 20px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; white-space: nowrap; }
+#addon-ti-sticky-main .ti-stk-select { background: #1E222B; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.20); border-radius: 10px; padding: 0 12px; height: 44px; font-size: 12.5px; font-weight: 600; min-width: 110px; max-width: 170px; cursor: pointer; }
+#addon-ti-sticky-main .ti-stk-cta { flex-shrink: 0; background: #FFA301; color: #111111; border: none; border-radius: 10px; height: 44px; padding: 0 22px; font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; white-space: nowrap; }
 #addon-ti-sticky-main .ti-stk-cta:hover { filter: brightness(1.06); }
 @media screen and (max-width: 600px) {
-  #addon-ti-sticky-main .ti-stk-thumb { width: 38px; height: 38px; }
-  #addon-ti-sticky-main .ti-stk-select { height: 36px; min-width: 82px; max-width: 112px; padding: 0 8px; font-size: 11.5px; border-radius: 8px; }
-  #addon-ti-sticky-main .ti-stk-cta { height: 36px; padding: 0 13px; font-size: 12px; border-radius: 8px; }
+  #addon-ti-sticky-main { padding: 10px 14px 11px; }
+  #addon-ti-sticky-main .ti-stk-thumb { width: 46px; height: 46px; }
+  #addon-ti-sticky-main .ti-stk-title { font-size: 13.5px; }
+  #addon-ti-sticky-main .ti-stk-rating { font-size: 11.5px; }
+  #addon-ti-sticky-main .ti-stk-price { font-size: 13.5px; }
+  #addon-ti-sticky-main .ti-stk-select { height: 40px; min-width: 82px; max-width: 112px; padding: 0 8px; font-size: 11.5px; border-radius: 8px; }
+  #addon-ti-sticky-main .ti-stk-cta { height: 40px; padding: 0 16px; font-size: 12.5px; border-radius: 9px; }
 }
 #addon-ti-top-main {
-  position: fixed; right: 18px; bottom: 78px; z-index: 41;
+  position: fixed; right: 16px; bottom: 92px; z-index: 41;
   width: 40px; height: 40px; border-radius: 50%;
   background: rgba(34, 37, 46, 0.90); border: 1px solid rgba(255,255,255,0.22);
   color: #FFFFFF; display: grid; place-items: center; cursor: pointer;
@@ -3365,7 +3481,7 @@
   function chk(){
     var r=hero.getBoundingClientRect();
     var tb=document.getElementById('addon-ti-top-main');
-    var sh=(r.bottom < 140 || window.scrollY > 360);
+    var sh=(r.bottom < 0);
     stk.classList.toggle('is-visible', sh);
     if(tb) tb.classList.toggle('is-visible', sh);
   }
