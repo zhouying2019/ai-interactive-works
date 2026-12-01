@@ -28,6 +28,39 @@
     .hero-thumb:hover { opacity: 1; border-color: rgba(200,101,250,0.55); }
     .hero-thumb.is-active { opacity: 1; border-color: #C865FA; box-shadow: 0 0 0 2px rgba(200,101,250,0.30); }
     #hero-main-img { transition: opacity 0.18s ease; }
+    #hq-track { touch-action: pan-y; }
+
+  /* TrackIt vertical scroll-reveal entrance animation ([data-ti-reveal]) */
+  :root { --ti-ease: cubic-bezier(.22, 1, .36, 1); }
+  [data-ti-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition: opacity .9s var(--ti-ease, cubic-bezier(.22, 1, .36, 1)),
+                transform .9s var(--ti-ease, cubic-bezier(.22, 1, .36, 1));
+    transition-delay: calc(var(--ti-i, 0) * 90ms);
+    will-change: opacity, transform;
+  }
+  [data-ti-reveal="scale"] { transform: scale(.94); }
+  [data-ti-reveal="left"] { transform: translate3d(-36px, 0, 0); }
+  [data-ti-reveal="right"] { transform: translate3d(36px, 0, 0); }
+  [data-ti-reveal].is-in, .shopify-design-mode [data-ti-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  #addon-compare .ti-yes, #addon-compare .ti-no {
+    transform: scale(.55);
+    transition: transform .6s var(--ti-ease, cubic-bezier(.22, 1, .36, 1));
+    transition-delay: calc(var(--ti-i, 0) * 60ms + .22s);
+  }
+  #addon-compare .is-in .ti-yes, #addon-compare .is-in .ti-no,
+  .shopify-design-mode #addon-compare .ti-yes, .shopify-design-mode #addon-compare .ti-no {
+    transform: scale(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-ti-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    #addon-compare .ti-yes, #addon-compare .ti-no { transform: none !important; transition: none !important; }
+  }
+
     .hero-jump-grid .jump-m { display: none; }
     @media (max-width: 749px) {
       #main h1 { font-size: 28px !important; line-height: 1.05 !important; letter-spacing: -0.035em !important; }
@@ -602,15 +635,15 @@
   <div class="addon-ti-split">
     <div>
       
-        <div class="addon-ti-eyebrow">WHY ANYTRACK PRO</div>
+        <div class="addon-ti-eyebrow" data-ti-reveal>WHY ANYTRACK PRO</div>
       
 
-      <h2 class="addon-ti-heading">
+      <h2 class="addon-ti-heading" data-ti-reveal style="--ti-i:1">
         Never lose what<br><span>matters</span> again
       </h2>
 
       
-        <p class="addon-ti-lead">From your car and bike to your tools or luggage, AnyTrack Pro® lets you track and protect what matters most. Get real-time location updates and instant motion alerts straight to your phone.<span style="display:block;margin-top:12px;">No monthly fees. No complex setup. No constant charging. Just a powerful, set-it and forget-it tracker.</span></p>
+        <p class="addon-ti-lead" data-ti-reveal style="--ti-i:2">From your car and bike to your tools or luggage, AnyTrack Pro® lets you track and protect what matters most. Get real-time location updates and instant motion alerts straight to your phone.<span style="display:block;margin-top:12px;">No monthly fees. No complex setup. No constant charging. Just a powerful, set-it and forget-it tracker.</span></p>
       
 
       <div class="addon-ti-features">
@@ -618,7 +651,7 @@
           <button
             type="button"
             class="addon-ti-feat is-active"
-            data-ti-split-btn
+            data-ti-split-btn data-ti-reveal style="--ti-i:3"
             data-caption="Works Globally · Live Pin Tracking"
             
           >
@@ -632,7 +665,7 @@
           <button
             type="button"
             class="addon-ti-feat "
-            data-ti-split-btn
+            data-ti-split-btn data-ti-reveal style="--ti-i:4"
             data-caption="12+ Month Battery · Replaceable"
             
           >
@@ -646,7 +679,7 @@
           <button
             type="button"
             class="addon-ti-feat "
-            data-ti-split-btn
+            data-ti-split-btn data-ti-reveal style="--ti-i:5"
             data-caption="One-Time Purchase · Zero Monthly Fees"
             
           >
@@ -660,7 +693,7 @@
           <button
             type="button"
             class="addon-ti-feat "
-            data-ti-split-btn
+            data-ti-split-btn data-ti-reveal style="--ti-i:6"
             data-caption="Silent &amp; Undetectable · Stealth Security"
             
           >
@@ -674,7 +707,7 @@
       </div>
     </div>
 
-    <div class="addon-ti-media-card">
+    <div class="addon-ti-media-card" data-ti-reveal="scale">
       <div class="ti-anim-stage">
         <div class="ti-anim-phone">
           <div class="ti-anim-map">
@@ -959,16 +992,16 @@
 <div class="section section-blends section-full" style="background:#202020;padding:72px 24px;" id="addon-compare">
   <div class="addon-cmp-wrap">
     <div class="addon-cmp-head">
-      <div class="addon-cmp-eyebrow">COMPARE</div>
-      <h2 class="addon-cmp-title">
+      <div class="addon-cmp-eyebrow" data-ti-reveal>COMPARE</div>
+      <h2 class="addon-cmp-title" data-ti-reveal style="--ti-i:1">
         Why choose
         <span>AnyTrack Pro®?</span>
       </h2>
-      <p class="addon-cmp-sub">Hidden vehicle protection without wires, SIM cards, or monthly subscription fees.</p>
+      <p class="addon-cmp-sub" data-ti-reveal style="--ti-i:2">Hidden vehicle protection without wires, SIM cards, or monthly subscription fees.</p>
     </div>
 
     <div class="addon-cmp-scroll">
-      <div class="addon-cmp-table">
+      <div class="addon-cmp-table" data-ti-reveal style="--ti-i:3">
         <div class="addon-cmp-win-bg" aria-hidden="true"></div>
         <div class="addon-cmp-row addon-cmp-row--head">
           <div class="addon-cmp-headcell" aria-hidden="true"></div>
@@ -989,42 +1022,42 @@
           </div>
         </div>
 
-        <div class="addon-cmp-row">
+        <div class="addon-cmp-row" style="--ti-i:1">
           <div class="addon-cmp-cell"><div><strong style="color:#FFFFFF;font-weight:600;">Works with iOS &amp; Android phones</strong><span class="addon-cmp-fsub">Use Apple Find My or Android Find Hub</span></div></div>
           <div class="addon-cmp-cell is-center addon-cmp-win"><div class="addon-cmp-cwrap"><span class="ti-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-no" aria-label="No"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span class="addon-cmp-csub">iPhone only</span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-muted-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span class="addon-cmp-csub">Extra paid app</span></div></div>
         </div>
 
-        <div class="addon-cmp-row">
+        <div class="addon-cmp-row" style="--ti-i:2">
           <div class="addon-cmp-cell"><div><strong style="color:#FFFFFF;font-weight:600;">No Alerts — Stays Hidden &amp; Undetectable</strong><span class="addon-cmp-fsub">Silent stealth mode won&#x27;t tip off thieves</span></div></div>
           <div class="addon-cmp-cell is-center addon-cmp-win"><div class="addon-cmp-cwrap"><span class="ti-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-no" aria-label="No"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span class="addon-cmp-csub">Alerts nearby phones</span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-muted-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span class="addon-cmp-csub">Requires wiring</span></div></div>
         </div>
 
-        <div class="addon-cmp-row">
+        <div class="addon-cmp-row" style="--ti-i:3">
           <div class="addon-cmp-cell"><div><strong style="color:#FFFFFF;font-weight:600;">Zero Monthly Fees — No SIM Required</strong><span class="addon-cmp-fsub">Pay once, track for life with no subscriptions</span></div></div>
           <div class="addon-cmp-cell is-center addon-cmp-win"><div class="addon-cmp-cwrap"><span class="ti-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-muted-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-no" aria-label="No"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span class="addon-cmp-csub">Monthly SIM plan</span></div></div>
         </div>
 
-        <div class="addon-cmp-row">
+        <div class="addon-cmp-row" style="--ti-i:4">
           <div class="addon-cmp-cell"><div><strong style="color:#FFFFFF;font-weight:600;">Built-In Magnetic Mount Included</strong><span class="addon-cmp-fsub">Snaps onto metal in seconds — zero tools</span></div></div>
           <div class="addon-cmp-cell is-center addon-cmp-win"><div class="addon-cmp-cwrap"><span class="ti-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-no" aria-label="No"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span class="addon-cmp-csub">Sold separately</span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-no" aria-label="No"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span class="addon-cmp-csub">Complex install</span></div></div>
         </div>
 
-        <div class="addon-cmp-row">
+        <div class="addon-cmp-row" style="--ti-i:5">
           <div class="addon-cmp-cell"><div><strong style="color:#FFFFFF;font-weight:600;">Waterproof &amp; 12+ Month Replaceable Battery</strong><span class="addon-cmp-fsub">Up to 365 days standby, rain &amp; splash proof</span></div></div>
           <div class="addon-cmp-cell is-center addon-cmp-win"><div class="addon-cmp-cwrap"><span class="ti-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-muted-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-no" aria-label="No"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span class="addon-cmp-csub">Frequent charging</span></div></div>
         </div>
 
-        <div class="addon-cmp-row">
+        <div class="addon-cmp-row" style="--ti-i:6">
           <div class="addon-cmp-cell"><div><strong style="color:#FFFFFF;font-weight:600;">30-Day Money-Back Guarantee</strong><span class="addon-cmp-fsub">Full refund if you are not happy</span></div></div>
           <div class="addon-cmp-cell is-center addon-cmp-win"><div class="addon-cmp-cwrap"><span class="ti-yes" aria-label="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
           <div class="addon-cmp-cell is-center"><div class="addon-cmp-cwrap"><span class="ti-no" aria-label="No"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span class="addon-cmp-csub">Shorter return window</span></div></div>
@@ -1268,12 +1301,12 @@
 
     <div class="addon-net-inner">
       <div class="addon-net-head">
-        <div class="addon-net-eyebrow">HOW ANYTRACK PRO WORKS</div>
-        <h2 class="addon-net-title">Millions of phones help <span>find your stuff</span></h2>
-        <p class="addon-net-sub">When your AnyTrack Pro® is near any Apple or Android device, its location is updated automatically in Find My or Find Hub.</p>
+        <div class="addon-net-eyebrow" data-ti-reveal>HOW ANYTRACK PRO WORKS</div>
+        <h2 class="addon-net-title" data-ti-reveal style="--ti-i:1">Millions of phones help <span>find your stuff</span></h2>
+        <p class="addon-net-sub" data-ti-reveal style="--ti-i:2">When your AnyTrack Pro® is near any Apple or Android device, its location is updated automatically in Find My or Find Hub.</p>
       </div>
 
-      <div class="addon-net-phone">
+      <div class="addon-net-phone" data-ti-reveal="scale" style="--ti-i:3">
         
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-global-satellite-gps-coverage-6.png?v=1795594934" alt="AnyTrack Pro" style="width:100%;height:100%;object-fit:cover;display:block;">
         
@@ -1410,16 +1443,16 @@
 </style>
 <div class="section section-blends section-full" style="background:#202020;padding:72px 24px;" id="addon-how-it-works">
   <div class="addon-tl-wrap">
-    <div class="addon-tl-media">
+    <div class="addon-tl-media" data-ti-reveal="left">
       <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/Add_On_Design_-_anytrack-pro-12-month-battery-magnetic-gps-2.png?v=1795594753" alt="step by step." loading="lazy" />
     </div>
     <div>
-      <div class="addon-tl-eyebrow">
+      <div class="addon-tl-eyebrow" data-ti-reveal>
         <span style="width:6px;height:6px;border-radius:50%;background:#C865FA;box-shadow:0 0 0 4px rgba(200,101,250,0.22);margin-right:3px;display:inline-block;"></span>
         <span>WHEN IT GOES MISSING</span>
       </div>
-      <h2 class="addon-tl-title">Lost to found, <span>step by step.</span></h2>
-      <p class="addon-tl-sub">What happens the moment you realise your car, bike or bag is gone.</p>
+      <h2 class="addon-tl-title" data-ti-reveal style="--ti-i:1">Lost to found, <span>step by step.</span></h2>
+      <p class="addon-tl-sub" data-ti-reveal style="--ti-i:2">What happens the moment you realise your car, bike or bag is gone.</p>
       <ol class="addon-tl-list" id="ti-tl-list">
         <li class="addon-tl-track" aria-hidden="true"><div class="addon-tl-fill" id="ti-tl-fill"></div></li>
         <li class="addon-tl-item is-on" data-ti-tl-step>
@@ -1727,9 +1760,9 @@
 <div class="section section-blends section-full" style="background:radial-gradient(circle at 50% 42%, #1D1033 0%, #090710 74%);padding:72px 24px;" id="addon-specs">
   <div class="addon-hub-wrap">
     <div class="addon-hub-head">
-      <div class="addon-hub-eyebrow">SPECIFICATIONS</div>
-      <h2 class="addon-hub-title">Out of sight. <span>Still on the map.</span></h2>
-      <p class="addon-hub-sub">Every spec is there for one reason: so you can stop wondering where it is.</p>
+      <div class="addon-hub-eyebrow" data-ti-reveal>SPECIFICATIONS</div>
+      <h2 class="addon-hub-title" data-ti-reveal style="--ti-i:1">Out of sight. <span>Still on the map.</span></h2>
+      <p class="addon-hub-sub" data-ti-reveal style="--ti-i:2">Every spec is there for one reason: so you can stop wondering where it is.</p>
     </div>
 
     <div class="addon-hub-stage">
@@ -1748,7 +1781,7 @@
             <button
               type="button"
               class="addon-spec-btn"
-              data-hub-btn
+              data-hub-btn data-ti-reveal="left" style="--ti-i:1"
               data-title="Hides where no one looks."
               data-detail="Compact 1.26-inch form factor hides cleanly under bumpers, seats, or inside bags."
               
@@ -1765,7 +1798,7 @@
             <button
               type="button"
               class="addon-spec-btn"
-              data-hub-btn
+              data-hub-btn data-ti-reveal="left" style="--ti-i:2"
               data-title="Forget about it for a year."
               data-detail="Low-power design runs 12+ months on one replaceable battery with low-battery alerts."
               
@@ -1782,7 +1815,7 @@
             <button
               type="button"
               class="addon-spec-btn"
-              data-hub-btn
+              data-hub-btn data-ti-reveal="left" style="--ti-i:3"
               data-title="Rain, splashes and outdoors."
               data-detail="Engineered with a rugged waterproof exterior so rain and road spray never stop protection."
               
@@ -1804,7 +1837,7 @@
       </div>
 
       <div class="addon-hub-center">
-        <div class="addon-hub-phone" aria-label="AnyTrack Pro phone companion illustration">
+        <div class="addon-hub-phone" data-ti-reveal="scale" aria-label="AnyTrack Pro phone companion illustration">
           <div class="addon-hub-screen">
             <div class="addon-hub-statusbar">
               <span>9:41</span>
@@ -1873,7 +1906,7 @@
             <button
               type="button"
               class="addon-spec-btn "
-              data-hub-btn
+              data-hub-btn data-ti-reveal="right" style="--ti-i:1"
               data-title="Stays completely silent."
               data-detail="Unlike standard consumer tags, AnyTrack Pro stays silent and undetectable."
               
@@ -1890,7 +1923,7 @@
             <button
               type="button"
               class="addon-spec-btn "
-              data-hub-btn
+              data-hub-btn data-ti-reveal="right" style="--ti-i:2"
               data-title="Works with the phone you own."
               data-detail="Connects seamlessly on both iOS and Android with zero extra apps or monthly fees."
               
@@ -1907,7 +1940,7 @@
             <button
               type="button"
               class="addon-spec-btn is-active"
-              data-hub-btn
+              data-hub-btn data-ti-reveal="right" style="--ti-i:3"
               data-title="Stays put."
               data-detail="Built-in magnetic mount secures in seconds to any metal surface with no tools."
               
@@ -2128,15 +2161,15 @@
 <div class="section section-blends section-full" style="background:#202020;padding:72px 24px;" id="addon-usecases">
   <div class="addon-uc-wrap">
     <div class="addon-uc-head">
-      <div class="addon-uc-eyebrow">PROTECT HIGH-VALUE ASSETS</div>
-      <h2 class="addon-uc-title">
+      <div class="addon-uc-eyebrow" data-ti-reveal>PROTECT HIGH-VALUE ASSETS</div>
+      <h2 class="addon-uc-title" data-ti-reveal style="--ti-i:1">
         Built for everything you
         <span>can&#x27;t afford to lose</span>
       </h2>
     </div>
 
     <div class="addon-uc-track" data-uc-track="addon_ti_usecases">
-        <article class="addon-uc-card">
+        <article class="addon-uc-card" data-ti-reveal style="--ti-i:1">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_review_9.png" alt="Cars and vans" loading="lazy" />
           <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
           <div class="addon-uc-bot">
@@ -2144,7 +2177,7 @@
             <p>Stick it out of sight and get an alert if your vehicle moves without you.</p>
           </div>
         </article>
-        <article class="addon-uc-card">
+        <article class="addon-uc-card" data-ti-reveal style="--ti-i:2">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/2_trackers_tgt_0f6fb43e-10bc-44e8-9726-d50bf024a56c.png" alt="Keys" loading="lazy" />
           <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
           <div class="addon-uc-bot">
@@ -2152,7 +2185,7 @@
             <p>Know they got there and back okay without bulky keychains.</p>
           </div>
         </article>
-        <article class="addon-uc-card">
+        <article class="addon-uc-card" data-ti-reveal style="--ti-i:3">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/customer_review_6.png" alt="Motorbikes and bikes" loading="lazy" />
           <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
           <div class="addon-uc-bot">
@@ -2160,7 +2193,7 @@
             <p>Tuck it under the seat, completely out of sight and waterproof.</p>
           </div>
         </article>
-        <article class="addon-uc-card">
+        <article class="addon-uc-card" data-ti-reveal style="--ti-i:4">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/CR_3.png" alt="Tools and toolboxes" loading="lazy" />
           <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
           <div class="addon-uc-bot">
@@ -2168,7 +2201,7 @@
             <p>Keep track of the gear your work depends on with magnetic grip.</p>
           </div>
         </article>
-        <article class="addon-uc-card">
+        <article class="addon-uc-card" data-ti-reveal style="--ti-i:1">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/on_bag_review.png" alt="Luggage" loading="lazy" />
           <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
           <div class="addon-uc-bot">
@@ -2176,7 +2209,7 @@
             <p>Drop it in your checked bag and watch it the whole way worldwide.</p>
           </div>
         </article>
-        <article class="addon-uc-card">
+        <article class="addon-uc-card" data-ti-reveal style="--ti-i:2">
           <img src="https://cdn.shopify.com/s/files/1/0671/3606/1725/files/ugc_tracker_review.png" alt="Caravans and boats" loading="lazy" />
           <div class="addon-uc-top"><span class="addon-uc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
           <div class="addon-uc-bot">
@@ -2381,10 +2414,10 @@
 <div class="section section-blends section-full" style="background:#0B0C0F;padding:72px 24px;" id="addon-reviews">
   <div class="addon-rev-wrap">
     <div class="addon-rev-head">
-      <h2 class="addon-rev-title">See why thousands love <span>AnyTrack Pro®</span></h2>
+      <h2 class="addon-rev-title" data-ti-reveal>See why thousands love <span>AnyTrack Pro®</span></h2>
     </div>
 
-    <div class="addon-rev-qwrap">
+    <div class="addon-rev-qwrap" data-ti-reveal style="--ti-i:1">
       <button type="button" class="addon-rev-qnav is-prev" data-rev-prev aria-label="Previous review">‹</button>
       <div class="addon-rev-quotes" id="rev-q-track">
       <div class="addon-q-card">
@@ -2478,7 +2511,7 @@
       </div>
       <button type="button" class="addon-rev-qnav is-next" data-rev-next aria-label="Next review">›</button>
     </div>
-    <div class="addon-rev-summary">
+    <div class="addon-rev-summary" data-ti-reveal style="--ti-i:2">
       <div class="addon-rev-ctrl">
         <button type="button" class="addon-rev-mnav" data-rev-prev aria-label="Previous reviews">←</button>
         <div class="addon-rev-dots" role="tablist" aria-label="Review slides"></div>
@@ -2734,12 +2767,12 @@
 <div class="section section-blends section-full" style="background:#202020;padding:72px 24px;" id="addon-faq">
   <div class="addon-faq-wrap">
     <div class="addon-faq-head">
-      <div class="addon-faq-eyebrow">FAQ</div>
-      <h2 class="addon-faq-title">
+      <div class="addon-faq-eyebrow" data-ti-reveal>FAQ</div>
+      <h2 class="addon-faq-title" data-ti-reveal style="--ti-i:1">
         Frequently asked
         <span>questions</span>
       </h2>
-      <div class="addon-faq-pills">
+      <div class="addon-faq-pills" data-ti-reveal style="--ti-i:2">
         <button type="button" class="addon-faq-pill is-active" data-faq-cat="all">All</button>
         <button type="button" class="addon-faq-pill" data-faq-cat="setup">How it works</button>
         <button type="button" class="addon-faq-pill" data-faq-cat="compatibility">Compatibility</button>
@@ -2748,7 +2781,7 @@
       </div>
     </div>
 
-    <div class="addon-faq-box">
+    <div class="addon-faq-box" data-ti-reveal style="--ti-i:3">
       
         <details class="addon-faq-item" data-faq-item="pricing" >
           <summary>
@@ -2952,11 +2985,11 @@
 
 <div class="section section-blends section-full" style="background:radial-gradient(60% 100% at 50% 0%, rgba(200,101,250,0.16), transparent 70%), #111319;padding:100px 24px 96px;" id="addon-guarantee">
   <div class="addon-guar-card">
-    <h2 class="addon-guar-title">
+    <h2 class="addon-guar-title" data-ti-reveal style="--ti-i:1">
       Try it risk-free for
       <span>30 days.</span>
     </h2>
-    <p class="addon-guar-sub">If you&#x27;re not satisfied within 30 days of receiving your AnyTrack Pro®, contact support@add-ondesign.com for a full refund.</p>
+    <p class="addon-guar-sub" data-ti-reveal style="--ti-i:2">If you&#x27;re not satisfied within 30 days of receiving your AnyTrack Pro®, contact support@add-ondesign.com for a full refund.</p>
 
     <div class="addon-guar-price">
       <span class="addon-guar-now">$19.95</span>
@@ -2965,17 +2998,17 @@
       
     </div>
 
-    <div>
+    <div data-ti-reveal style="--ti-i:3">
       <a href="#main" class="addon-guar-cta" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
         Get AnyTrack Pro® →
       </a>
     </div>
 
     <div class="addon-guar-perks">
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>30-day money-back guarantee</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.5-2.7-1.4"/><line x1="12" y1="6.5" x2="12" y2="17.5"/></svg>Zero monthly fees — track for life</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Tracked shipping — dispatched 24–48h</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>No alerts — stays hidden</span>
+      <span data-ti-reveal style="--ti-i:5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>30-day money-back guarantee</span>
+      <span data-ti-reveal style="--ti-i:6"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.5-2.7-1.4"/><line x1="12" y1="6.5" x2="12" y2="17.5"/></svg>Zero monthly fees — track for life</span>
+      <span data-ti-reveal style="--ti-i:7"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Tracked shipping — dispatched 24–48h</span>
+      <span data-ti-reveal style="--ti-i:8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>No alerts — stays hidden</span>
     </div>
   </div>
 </div>
@@ -3072,15 +3105,41 @@
   </div>
 </div>
 <script>
-  var relIdx = 0;
-  function goRel(n) {
-    var tr = document.getElementById('rel-track'), ds = document.querySelectorAll('#rel-dots button');
-    if (!tr || !ds.length) return;
-    relIdx = (n + 4) % 4;
-    tr.scrollTo({ left: relIdx * (tr.clientWidth + 14), behavior: 'smooth' });
-    ds.forEach(function(d, i){ d.classList.toggle('is-active', i === relIdx); });
+(function(){
+  var tr = document.getElementById('rel-track');
+  var ds = Array.prototype.slice.call(document.querySelectorAll('#rel-dots button'));
+  if (!tr || !ds.length) return;
+  var cards = Array.prototype.slice.call(tr.querySelectorAll('.addon-rel-card'));
+  var cur = 0, lockUntil = 0, rafId = 0;
+  function setRelDot(idx){
+    cur = Math.max(0, Math.min(ds.length - 1, idx));
+    ds.forEach(function(d, i){ d.classList.toggle('is-active', i === cur); });
   }
-  function moveRel(step) { goRel(relIdx + step); }
+  window.goRel = function(n) {
+    var next = (n + ds.length) % ds.length;
+    lockUntil = Date.now() + 550;
+    setRelDot(next);
+    var left = cards[next] ? (cards[next].offsetLeft - cards[0].offsetLeft) : next * (tr.clientWidth + 14);
+    tr.scrollTo({ left: left, behavior: 'smooth' });
+  };
+  window.moveRel = function(step) { window.goRel(cur + step); };
+  tr.addEventListener('scroll', function(){
+    if(Date.now() < lockUntil) return;
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(function(){
+      var sl = tr.scrollLeft, maxScroll = Math.max(0, tr.scrollWidth - tr.clientWidth);
+      if(maxScroll <= 1){ setRelDot(0); return; }
+      if(sl >= maxScroll - 8){ setRelDot(ds.length - 1); return; }
+      var best = 0, bestDist = Infinity;
+      for(var i = 0; i < cards.length; i++){
+        var target = cards[i].offsetLeft - cards[0].offsetLeft;
+        var dist = Math.abs(target - sl);
+        if(dist < bestDist){ bestDist = dist; best = i; }
+      }
+      setRelDot(best);
+    });
+  }, { passive: true });
+})();
 </script>
 </div>
 <div id="shopify-section-addon_ti_newsletter" class="shopify-section">
@@ -3236,5 +3295,58 @@
   else initAll();
 })();
 </script>
+
+<script>
+(function(){
+  if(window.__tiRevealInit) return;
+  window.__tiRevealInit = true;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealIO = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      revealIO.unobserve(e.target);
+      if(e.target.classList.contains('addon-uc-track')){
+        e.target.querySelectorAll('.addon-uc-card[data-ti-reveal]').forEach(function(c){ c.classList.add('is-in'); });
+      }
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }) : null;
+
+  function initReveal(scope){
+    var nodes = (scope && scope.querySelectorAll ? scope : document).querySelectorAll('[data-ti-reveal], .addon-uc-track');
+    nodes.forEach(function(el){
+      if(el.__tiRev) return;
+      el.__tiRev = 1;
+      if(reduce || !revealIO){
+        el.classList.add('is-in');
+      } else {
+        revealIO.observe(el);
+      }
+    });
+  }
+
+  function revealVisibleOrPassed(){
+    var vh = window.innerHeight || 800;
+    document.querySelectorAll('[data-ti-reveal]:not(.is-in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.width === 0 && r.height === 0) return;
+      if(r.top < vh * 0.94){
+        el.classList.add('is-in');
+        if(revealIO) revealIO.unobserve(el);
+        if(el.closest && el.closest('.addon-uc-track')){
+          el.closest('.addon-uc-track').querySelectorAll('.addon-uc-card[data-ti-reveal]').forEach(function(c){ c.classList.add('is-in'); });
+        }
+      }
+    });
+  }
+
+  window.__addonTiReveal = function(){ initReveal(document); revealVisibleOrPassed(); };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', window.__addonTiReveal);
+  else window.__addonTiReveal();
+  window.addEventListener('scroll', function(){ requestAnimationFrame(revealVisibleOrPassed); }, { passive: true });
+  document.addEventListener('shopify:section:load', function(e){ initReveal(e.target); revealVisibleOrPassed(); });
+})();
+</script>
+
 </body>
 </html>
